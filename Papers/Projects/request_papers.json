@@ -1,0 +1,31 @@
+{
+    "2026": [
+        {
+            "paperId": "77357fa0db39eaee00a2e72f81655a155d524d94",
+            "year": "2026",
+            "title": "ReQuest: Chatbot-Based Simulations for Requirements Elicitation Training",
+            "author": [
+                "Valeria Ramirez Osorio",
+                "Caroline Pechenik",
+                "Ze-Zhu Yu",
+                "Rita Garcia",
+                "Ellie Lovellette",
+                "Angela M. Zavaleta Bernuy"
+            ],
+            "ENTRYTYPE": "article",
+            "ID": "10.1145/3856208.3856261",
+            "doi": "10.1145/3856208.3856261",
+            "url": "https://doi.org/10.1145/3856208.3856261",
+            "semanticScholarUrl": "https://www.semanticscholar.org/paper/77357fa0db39eaee00a2e72f81655a155d524d94",
+            "abstract": "Requirements elicitation is an essential but under-practiced professional skill in computing. Existing classroom activities often provide students with complete specifications, leaving few opportunities to practice communicating with stakeholders and uncovering ambiguous requirements. We present ReQuest, an educational chatbot that simulates a virtual stakeholder, allowing students to practice requirements elicitation through conversation. The system incorporates conversational AI, a stakeholder persona, and automated feedback to support realistic communication practice. We present the design of ReQuest and summarize findings from preliminary pilot evaluations involving focus groups and interviews, highlighting both the promise of the tool and future directions.",
+            "publicationDate": "2026-11-04",
+            "openAccessPdfUrl": "https://doi.org/10.1145/3856208.3856261",
+            "bibtex": "@Book{Osorio2026ReQuestCS,\n author = {Valeria Ramirez Osorio and Caroline Pechenik and Ze-Zhu Yu and Rita Garcia and Ellie Lovellette and Angela M. Zavaleta Bernuy},\n booktitle = {Proceedings of the 26th Koli Calling International Conference on Computing Education Research},\n journal = {Proceedings of the 26th Koli Calling International Conference on Computing Education Research},\n title = {ReQuest: Chatbot-Based Simulations for Requirements Elicitation Training},\n year = {2026}\n}",
+            "publicationTypes": [
+                "Book",
+                "Conference"
+            ],
+            "journal": "Proceedings of the 26th Koli Calling International Conference on Computing Education Research"
+        }
+    ]
+}

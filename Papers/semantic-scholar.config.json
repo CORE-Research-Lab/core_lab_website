@@ -144,6 +144,25 @@
                     "doi": "10.1145/3803400.3809330"
                 }
             ]
+        },
+        "duet": {
+            "output": "Papers/Projects/duet_papers.json",
+            "selectors": [
+                {
+                    "doi": "10.1145/3856208.3856211"
+                },
+                {
+                    "doi": "10.48550/arxiv.2507.23470"
+                }
+            ]
+        },
+        "request": {
+            "output": "Papers/Projects/request_papers.json",
+            "selectors": [
+                {
+                    "doi": "10.1145/3856208.3856261"
+                }
+            ]
         }
     }
 }

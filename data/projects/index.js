@@ -13,6 +13,8 @@ import marginPublications from '@/Papers/Projects/margin_papers.json'
 import mosaicPublications from '@/Papers/Projects/mosaic_papers.json'
 import sqamPublications from '@/Papers/Projects/sqam_papers.json'
 import medbotPublications from '@/Papers/Projects/medbot_papers.json'
+import requestPublications from '@/Papers/Projects/request_papers.json'
+import duetPublications from '@/Papers/Projects/duet_papers.json'
 import { isCollaborator, membersBySlug } from '@/data/members'
 import { postersBySlug } from '@/data/publications'
 
@@ -44,6 +46,8 @@ export const projectStatusLabels = {
  * `image` is optional: a project without one gets a text-only card.
  * `posters` is optional too: poster slugs from `posterItems` in
  * `data/publications`, listed under the project's papers.
+ * `acronym` is also optional: the name spelled out with its letters in
+ * brackets, which the project page underlines in its tagline and description.
  */
 const projectEntries = [
   {
@@ -313,6 +317,26 @@ const projectEntries = [
     posters: ['medbot-geriatric-medicine-chatbot'],
   },
   {
+    slug: 'duet',
+    name: 'DUET',
+    acronym: '[D]iagrammatic [U]ML & [E]R [T]utor',
+    status: 'in-development',
+    tagline: 'Diagrammatic UML & ER Tutor: upload a diagram, hand-drawn or digital, and get reflective feedback while there is still time to revise it.',
+    summary:
+      'Formative LLM feedback on UML class and ER diagrams, deployed in an introductory programming course where 135 students uploaded 530 diagrams and half revised at least once.',
+    description: [
+      'UML class diagrams and entity-relationship (ER) diagrams are foundational in computing, but they ask learners to think abstractly and to master both syntax and semantics. Assessing them means interpreting each student’s individual design, so in large courses feedback often arrives only after grading, reduced to brief, rubric-oriented comments.',
+      'DUET, the Diagrammatic UML & ER Tutor, gives formative feedback while students are still working. Students upload a diagram as an image, hand-drawn or digital. A multimodal language model pipeline converts it to PlantUML, compares its structure with an instructor’s reference solution, and phrases the differences as neutral, reflective prompts that encourage revision without revealing the solution. Students can rate each message and resubmit, and educators manage assignments and editable reference solutions.',
+      'Interviews with educators shaped the design. In an introductory object-oriented programming course, 135 students then voluntarily uploaded 530 UML class diagrams while preparing for a graded modelling assignment. Half revised their diagram at least once, typically within minutes of receiving feedback, and 74% of submissions received feedback based on a faithful conversion of the drawing. Students found the feedback supportive and manageable but often doubted its correctness, while their confidence in class diagram modelling tended to increase. The team has released the tool, its prompts, and the study data.',
+    ],
+    links: [
+      { label: 'Paper (Koli Calling 2026)', href: 'https://doi.org/10.1145/3856208.3856211' },
+      { label: 'Paper (arXiv 2025)', href: 'https://doi.org/10.48550/arxiv.2507.23470' },
+    ],
+    people: ['sebastian_gurtl', 'naaz_sibia', 'michael_liut', 'alexander_steinmaurer'],
+    publications: duetPublications,
+  },
+  {
     slug: 'codewalkthrough',
     name: 'CodeWalkthrough',
     status: 'in-development',
@@ -337,6 +361,9 @@ const projectEntries = [
       'Requirements elicitation is where software projects most often go wrong, and it depends on a skill that is rarely taught explicitly: asking good questions. Students read about open and closed questions, probing, and follow-up, but get few chances to practise with a stakeholder and almost no feedback on the questions themselves.',
       'ReQuest turns question asking into a skill learners can practise and be assessed on. Learners run an elicitation interview and receive formative feedback on their questions: type, coverage of the problem space, sequencing, and missed follow-ups. Repeated rounds give researchers fine-grained data on how novices’ questioning strategies develop.',
     ],
+    links: [
+      { label: 'Paper (Koli Calling 2026)', href: 'https://doi.org/10.1145/3856208.3856261' },
+    ],
     people: [
       'angela_zavaleta_bernuy',
       'caroline_pechenik',
@@ -344,6 +371,8 @@ const projectEntries = [
       'zezhu_sam_yu',
       'rita_garcia',
     ],
+    publications: requestPublications,
+    posters: ['request-requirements-elicitation-training'],
   },
   {
     slug: 'amber',
@@ -469,12 +498,6 @@ export const otherTools = [
         description: 'Hints and progress feedback on programming exercises, compared in large courses.',
         venue: 'ITiCSE 2025',
         href: 'https://doi.org/10.1145/3724389.3730787',
-      },
-      {
-        name: 'UML and ER Diagram Feedback',
-        description: 'Automated, criterion-based LLM feedback on student software-design diagrams.',
-        venue: 'arXiv 2025',
-        href: 'https://doi.org/10.48550/arxiv.2507.23470',
       },
       {
         name: 'Humanized Programming Feedback',

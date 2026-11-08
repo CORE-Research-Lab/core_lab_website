@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { HiArrowRight, HiExternalLink, HiOutlineMail } from 'react-icons/hi';
 import { getPublicationAuthors } from '@/lib/publications.mjs';
 import { projects, projectsBySlug, projectsSection } from '@/data/projects';
+import AcronymText from '@/Components/Projects/AcronymText';
 import ProjectPeople from '@/Components/Projects/ProjectPeople';
 import { AuthorList } from '@/Components/Publications/PublicationCitation';
 import PublicationList from '@/Components/Publications/PublicationList';
@@ -39,6 +40,7 @@ export default async function ProjectPage({ params }) {
   }
 
   const inDevelopment = project.status === 'in-development';
+  const hasPapers = Object.keys(project.publications || {}).length > 0;
   const hasLinks = project.links?.length > 0;
   const hasRelated = project.relatedProjects.length > 0;
   const hasSidebar = inDevelopment || hasLinks || hasRelated;
@@ -54,7 +56,7 @@ export default async function ProjectPage({ params }) {
     <>
       <PageHeader
         title={project.name}
-        description={project.tagline}
+        description={<AcronymText text={project.tagline} acronym={project.acronym} />}
       />
 
       <div className='page-shell pb-16'>
@@ -67,7 +69,7 @@ export default async function ProjectPage({ params }) {
           <div className='min-w-0 max-w-5xl'>
             {project.description.map((paragraph) => (
               <p key={paragraph.slice(0, 40)} className='mt-4 text-lg leading-8 text-slate-700 first:mt-0'>
-                {paragraph}
+                <AcronymText text={paragraph} acronym={project.acronym} />
               </p>
             ))}
           </div>
@@ -113,7 +115,9 @@ export default async function ProjectPage({ params }) {
                         In development
                       </h2>
                       <p className='mt-2 text-sm leading-6 text-slate-600'>
-                        We are still building this project, so it has no papers yet.
+                        {hasPapers
+                          ? 'We are still building this project.'
+                          : 'We are still building this project, so it has no papers yet.'}{' '}
                         Results will appear here as it is studied and published. If
                         it could help in a course you teach, we would love to hear
                         from you.
