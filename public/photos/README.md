@@ -1,7 +1,8 @@
 # Homepage photos
 
 Drop photos in this folder and they appear in the photo album at the end of
-the homepage, one photo per page. Nothing else to edit.
+the homepage, one photo per page. Edit [the album caption file](../../data/photos/captions.mjs)
+to set each photo’s caption and optional alt text, keyed by its exact filename.
 
 - JPG, PNG, WebP, or AVIF. iPhone HEIC files need exporting as JPG first.
 - Use lowercase, hyphen-separated names: event, year when known, then a short
@@ -11,7 +12,6 @@ the homepage, one photo per page. Nothing else to edit.
   a print cut to its own shape, so portrait and landscape shots both work and
   nothing is cropped. Landscape photos print largest.
 - They show in a random order, reshuffled on every visit.
-- The filename becomes the image's alt text and its handwritten caption (`02-sigcse-2026-booth.jpg` reads as
-  "sigcse 2026 booth"), so a short descriptive name beats `IMG_4821.jpg`.
+- If a photo has no caption entry yet, the album derives its label from the filename.
 - In `npm run dev` a new photo shows on the next page refresh. The live site
   picks it up on the next build.

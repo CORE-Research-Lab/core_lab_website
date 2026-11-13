@@ -53,7 +53,7 @@ const PhotoViewer = ({ photos, index, onClose, onStep, printRef, captionClassNam
     <dialog
       ref={dialogRef}
       className='photo-viewer'
-      aria-label={photo ? photo.alt : 'Photo viewer'}
+      aria-label='Photo viewer'
       onCancel={(event) => {
         event.preventDefault()
         onClose()
@@ -106,7 +106,7 @@ const PhotoViewer = ({ photos, index, onClose, onStep, printRef, captionClassNam
             <figcaption
               className={`${captionClassName} mt-4 max-w-2xl text-center text-2xl leading-7 text-white/90`}
             >
-              {photo.alt}
+              {photo.caption}
             </figcaption>
           </figure>
 

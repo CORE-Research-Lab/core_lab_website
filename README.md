@@ -57,10 +57,12 @@ The website matches a poster to its citation by DOI, falling back to the exact t
 
 ## Adding Photos
 
-The homepage ends with a photo album fed straight from `public/photos/`. Drop JPG, PNG, WebP, or AVIF files in that folder and they appear on the next build (in `npm run dev`, on the next refresh). There is no data file to edit; the folder is read at build time in `lib/photos.mjs`. An empty folder hides the section.
+1. Place a JPG, PNG, WebP, or AVIF file in `public/photos/`.
+2. Add its exact filename to [the album caption file](data/photos/captions.mjs). Set `caption` to the text that appears under the photo in both the album and the full-screen viewer. You can also set `alt` to describe visual details for screen readers.
+
+Photos appear on the next build or development refresh. A photo without an entry uses a caption derived from its filename. An empty folder hides the album.
 
 - Photos show in a random order, reshuffled on every visit.
-- The filename becomes the alt text and the handwritten caption under the print, with a leading number and any dashes or underscores dropped, so name files descriptively rather than `IMG_4821.jpg`.
 - Full-size originals are fine: Next resizes them on demand. iPhone HEIC files are skipped with a warning during the build, so export those as JPG first.
 
 The album shows one photo per page: one page at a time on phones and tablets, an open two-page spread on wider screens. Pages turn with a paper curl (drag a corner, swipe, click a page, or use Previous and Next), and pressing a photo lifts it into a full-screen viewer. Each print is cut to its photo's shape, so nothing is cropped, and the book is sized by the screen width alone, so the page does not shift as the photos change.

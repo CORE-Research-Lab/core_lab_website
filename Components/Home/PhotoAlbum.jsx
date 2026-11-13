@@ -96,7 +96,7 @@ const Print = ({ photo, index, eager, onOpen }) => (
     style={{ '--ratio': photo.aspectRatio, '--tilt': tilts[index % tilts.length] }}
     data-photo-index={index}
     onClick={(event) => onOpen(index, event.currentTarget)}
-    aria-label={`View photo: ${photo.alt}`}
+    aria-label={`View photo: ${photo.caption}`}
   >
     <span className='relative block size-full overflow-hidden bg-slate-100'>
       {/* Sized by its own shape rather than `fill`: pages the book is not
@@ -133,7 +133,7 @@ const PageContent = ({ photo, index, eager, onOpen }) => (
           className={`${handwriting.className} mt-3 line-clamp-2 max-w-full text-center text-xl leading-6 text-brand-dark/80 sm:text-[1.375rem]`}
           aria-hidden='true'
         >
-          {photo.alt}
+          {photo.caption}
         </figcaption>
       </figure>
     </div>
