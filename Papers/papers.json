@@ -1,6 +1,32 @@
 {
     "2026": [
         {
+            "paperId": "29b4122aa33aca2388f2fb32f3826ca6f25e6374",
+            "year": "2026",
+            "title": "Brief instruction durably improves students’ generative AI prompting skills but not academic performance",
+            "author": [
+                "Rui-Wei Xiao",
+                "Runlong Ye",
+                "Xin-Ying Hou",
+                "Jessica Wen",
+                "Harsh Kumar",
+                "Michael Liut",
+                "John C. Stamper"
+            ],
+            "ENTRYTYPE": "article",
+            "ID": "10.1038/s41598-026-81859-2",
+            "doi": "10.1038/s41598-026-81859-2",
+            "url": "https://doi.org/10.1038/s41598-026-81859-2",
+            "semanticScholarUrl": "https://www.semanticscholar.org/paper/29b4122aa33aca2388f2fb32f3826ca6f25e6374",
+            "publicationDate": "2026-11-28",
+            "openAccessPdfUrl": "https://www.nature.com/articles/s41598-026-81859-2_reference.pdf",
+            "bibtex": "@Article{Xiao2026BriefID,\n author = {Rui-Wei Xiao and Runlong Ye and Xin-Ying Hou and Jessica Wen and Harsh Kumar and Michael Liut and John C. Stamper},\n booktitle = {Scientific Reports},\n journal = {Scientific Reports},\n title = {Brief instruction durably improves students’ generative AI prompting skills but not academic performance},\n year = {2026}\n}",
+            "publicationTypes": [
+                "JournalArticle"
+            ],
+            "journal": "Scientific Reports"
+        },
+        {
             "paperId": "8c34b29ee86d5e444cab3318eca0259dd4eb40c0",
             "year": "2026",
             "title": "DUET: Rapid Automated Feedback for UML Class Diagrams and ER Diagrams",
@@ -128,6 +154,31 @@
             "publicationDate": "2026-10-01",
             "bibtex": "@Inproceedings{Ye2026CorrectnessCA,\n author = {Runlong Ye and Jing Fan and Angela Zavaleta Bernuy and Oscar Karnalim and Paul Denny and Juho Leinonen and Michael Liut},\n title = {Correctness, Convergence, and AI-Generated Code Detection: A Longitudinal Study of Student and Large Language Model Code in Introductory Programming},\n year = {2026},\n journal = {Proceedings of the 26th Koli Calling International Conference on Computing Education Research}\n}",
             "publicationTypes": [
+                "Review"
+            ],
+            "journal": "Proceedings of the 26th Koli Calling International Conference on Computing Education Research"
+        },
+        {
+            "paperId": "dc1b5b49c2db2467d0f3c1d1961ffccc8583e85c",
+            "year": "2026",
+            "title": "Flawed but Memorable: Student Critical Reception of Interest-Personalized GenAI Analogies in Computing Education",
+            "author": [
+                "Seth Bernstein",
+                "Naaz Sibia"
+            ],
+            "ENTRYTYPE": "article",
+            "ID": "10.1145/3856208.3856217",
+            "doi": "10.1145/3856208.3856217",
+            "url": "https://doi.org/10.1145/3856208.3856217",
+            "semanticScholarUrl": "https://www.semanticscholar.org/paper/dc1b5b49c2db2467d0f3c1d1961ffccc8583e85c",
+            "abstract": "Motivation: Undergraduate computing students increasingly turn to generative AI (GenAI) tools to understand abstract concepts, sometimes receiving explanations built around analogies. Analogies work by comparing an unfamiliar concept to something familiar, but this creates a trap. To tell whether the comparison actually holds, a student needs to know both the concept and the everyday thing it is compared to, and a learner may be missing either one. GenAI may also embed assumptions about who the learner is. Research on GenAI in computing education centers on output correctness at the code and explanation level, leaving students’ critical reception of analogies largely unexamined. Method: We investigate how undergraduate students evaluate the accuracy, appropriateness, and embedded assumptions of GenAI-generated analogies, and how they perceive interest-personalized analogies relative to generic technical explanations. Ten students who had completed CS2 participated in this study, with each finishing a pre-survey, a think-aloud annotation task with personalized analogies and generic explanations for linked lists and recursion, and a semi-structured interview grounded in the Paul-Elder critical thinking framework. Students judged analogies along separable dimensions, treating accuracy, clarity, engagement, and trust as distinct standards. Results: Most participants described the interest-personalized analogies as more engaging or memorable than the generic technical explanations, while their accounts of trust were mixed. Some reported trusting the tailored analogies more; others scrutinized them more closely or distrusted the tailoring itself. Participants who demonstrated deep knowledge of an analogy’s source domain identified structural flaws that required source-domain knowledge to recognize. Because personalization and explanation format differed together, these findings do not isolate an effect of personalization alone. Implications: A familiar source flips the student’s role. On the concept they are still learners, but on the familiar source it is compared to they are the expert, and that is the position from which an analogy can be judged. We call this two-sided analogy auditing. GenAI systems should therefore ask what students know, not just what interests them, and treat a flawed analogy as something to inspect and fix rather than accept.",
+            "publicationDate": "2026-09-05",
+            "openAccessPdfUrl": "https://doi.org/10.1145/3856208.3856217",
+            "bibtex": "@Article{Bernstein2026FlawedBM,\n author = {Seth Bernstein and Naaz Sibia},\n booktitle = {Proceedings of the 26th Koli Calling International Conference on Computing Education Research},\n journal = {Proceedings of the 26th Koli Calling International Conference on Computing Education Research},\n title = {Flawed but Memorable: Student Critical Reception of Interest-Personalized GenAI Analogies in Computing Education},\n year = {2026}\n}",
+            "publicationTypes": [
+                "JournalArticle",
+                "Book",
+                "Conference",
                 "Review"
             ],
             "journal": "Proceedings of the 26th Koli Calling International Conference on Computing Education Research"
@@ -436,6 +487,39 @@
             "journal": "Proceedings of the 31st ACM Conference on Innovation and Technology in Computer Science Education V. 2"
         },
         {
+            "paperId": "57ce5a6799e8cf7ee4a98d08e72200a224deb32f",
+            "year": "2026",
+            "title": "Towards a Shared Framework for Selection, Design, and Evaluation of Mastery Learning Models in Computing Education",
+            "author": [
+                "Claudia Szabo",
+                "Miranda C. Parker",
+                "Judithe Sheard",
+                "Giulia Alberini",
+                "Andrew Luxton-Reilly",
+                "Stephanos Matsumoto",
+                "F. Mcneill",
+                "Charlotte Pierce",
+                "Naaz Sibia",
+                "J. Vahrenhold",
+                "Craig B. Zilles"
+            ],
+            "ENTRYTYPE": "article",
+            "ID": "10.1145/3803401.3812052",
+            "doi": "10.1145/3803401.3812052",
+            "url": "https://doi.org/10.1145/3803401.3812052",
+            "semanticScholarUrl": "https://www.semanticscholar.org/paper/57ce5a6799e8cf7ee4a98d08e72200a224deb32f",
+            "abstract": "Mastery learning approaches are increasingly adopted in computing education to support heterogeneous cohorts, enable frequent formative feedback, and improve attainment of critical competencies. However, it is difficult for computing educators to choose the most suitable model of mastery learning, considering pacing, assessment structures, feedback mechanisms, and institutional and operational constraints. This working group will develop a comparative framework that supports the selection and adoption of mastery learning models in diverse course contexts using key dimensions relevant to the pedagogical and operational aspects of a specific implementation. In this work, we discuss state-of-the-art research in the implementation and evaluation of mastery learning and identify research gaps.",
+            "publicationDate": "2026-07-09",
+            "openAccessPdfUrl": "https://doi.org/10.1145/3803401.3812052",
+            "bibtex": "@Book{Szabo2026TowardsAS,\n author = {Claudia Szabo and Miranda C. Parker and Judithe Sheard and Giulia Alberini and Andrew Luxton-Reilly and Stephanos Matsumoto and F. Mcneill and Charlotte Pierce and Naaz Sibia and J. Vahrenhold and Craig B. Zilles},\n booktitle = {Annual Conference on Innovation and Technology in Computer Science Education},\n journal = {Proceedings of the 31st ACM Conference on Innovation and Technology in Computer Science Education V. 2},\n title = {Towards a Shared Framework for Selection, Design, and Evaluation of Mastery Learning Models in Computing Education},\n year = {2026}\n}",
+            "publicationTypes": [
+                "Book",
+                "JournalArticle",
+                "Conference"
+            ],
+            "journal": "Proceedings of the 31st ACM Conference on Innovation and Technology in Computer Science Education V. 2"
+        },
+        {
             "paperId": "19e6b61c1adda35ba7d5ef6d4f987191641462d0",
             "year": "2026",
             "title": "Code as Anchor, Memory and Metaphor as Support: Learner Experiences with Multi-View Visualizations",
@@ -685,6 +769,27 @@
             "journal": "Nature Human Behaviour",
             "volume": "10",
             "pages": "906 - 922"
+        },
+        {
+            "paperId": "772eccc0e148de0a6bc171c4ddec1b6400548f42",
+            "year": "2026",
+            "title": "Bridging GenAI policy and practice: Brief instruction improves learning-oriented prompting in an introductory programming course",
+            "author": [
+                "Rui-Wei Xiao",
+                "Runlong Ye",
+                "Xin-Ying Hou",
+                "Jessica Wen",
+                "H. Kumar",
+                "Michael Liut",
+                "John C. Stamper"
+            ],
+            "ENTRYTYPE": "misc",
+            "ID": "772eccc0e148de0a6bc171c4ddec1b6400548f42",
+            "url": "https://www.semanticscholar.org/paper/772eccc0e148de0a6bc171c4ddec1b6400548f42",
+            "semanticScholarUrl": "https://www.semanticscholar.org/paper/772eccc0e148de0a6bc171c4ddec1b6400548f42",
+            "abstract": "Generative artificial intelligence (GenAI) is now commonplace in higher education, yet unguided use can harm learning. Universities have responded with policies asking students to use GenAI for learning, not solutions, but how to translate these policies into classroom instruction remains untested. Here we report a randomized controlled trial with a six-week, end-of-semester follow-up (N = 431) in an introductory programming course comparing four instructional approaches, from a two-sentence reminder (Condition 1) to a multi-step constructive task (Condition 4). We found: (1) all four approaches produced learning-oriented prompting gains that persisted six weeks later and scaled with the designed engagement level, from 8 to 51 percentage points; (2) students in every condition self-reported sustained voluntary use, and confidence grew in step with skill; and (3) final examination performance did not differ between conditions, placing the possible boundary of the effects at the pathway from prompting skill to achievement. These findings provide instructors with an empirically calibrated set of options for translating GenAI-use policies into classroom practice.",
+            "publicationDate": "2026-02-17",
+            "bibtex": "@Inproceedings{Xiao2026BridgingGP,\n author = {Rui-Wei Xiao and Runlong Ye and Xin-Ying Hou and Jessica Wen and H. Kumar and Michael Liut and John C. Stamper},\n title = {Bridging GenAI policy and practice: Brief instruction improves learning-oriented prompting in an introductory programming course},\n year = {2026}\n}"
         },
         {
             "paperId": "01cf31fd7a6fc88cfb0396174d29651cbb4346b5",
@@ -1291,6 +1396,38 @@
             "pages": "159-164"
         },
         {
+            "paperId": "fff08e2b1422543bc79973f2ebb09c6fe5ec94ac",
+            "year": "2025",
+            "title": "Cards for Alternative Research Design (CARD): Refining and Evolving a Research Knowledge Development Activity for Computer Science Education",
+            "author": [
+                "Nickolas J. G. Falkner",
+                "Miranda C. Parker",
+                "Rukiye Altın",
+                "J. Börstler",
+                "Sophia Krause-Levy",
+                "Katrin Kunz",
+                "Tracy M. Maniapoto",
+                "Andrew Petersen",
+                "Masoumeh Rahimi",
+                "Spruha Satavlekar",
+                "Naaz Sibia"
+            ],
+            "ENTRYTYPE": "article",
+            "ID": "10.1145/3760545.3783969",
+            "doi": "10.1145/3760545.3783969",
+            "url": "https://doi.org/10.1145/3760545.3783969",
+            "semanticScholarUrl": "https://www.semanticscholar.org/paper/fff08e2b1422543bc79973f2ebb09c6fe5ec94ac",
+            "abstract": "One of the most important choices a researcher makes is selecting a research paradigm and methodology, without which they will be hampered in their search for knowledge and answers. Ideally, researchers consider all possible approaches and select the most appropriate one, but several factors constrain this: time, familiarity with certain approaches, and the uncertainty of the benefit of change. \\Cer draws from many research disciplines, exposing new possibilities that may not be seized due to these limitations. The Cards for Alternative Research Design (CARD) deck is designed to expand researchers' awareness of different research approaches through a card-based prototyping exercise. This serious card-based game approach could be used by graduate students, early-career researchers, research course instructors, research mentors, and even experienced researchers. CARD games are intended to reduce the formality and potentially confrontational aspects of being asked to consider new approaches, allowing participants to examine their current research and plans through different paradigms, methodologies, and constraints, without it being a direct criticism of their current choices. This can increase the level of understanding of research framing and practice, strengthening the arguments for using a given approach and introducing valid arguments to adopt different approaches, with low time investment. This report summarizes the current evolution of the CARD deck, including an accompanying glossary and multiple games that can be played with the cards.",
+            "publicationDate": "2025-06-27",
+            "openAccessPdfUrl": "https://doi.org/10.1145/3760545.3783969",
+            "bibtex": "@Book{Falkner2025CardsFA,\n author = {Nickolas J. G. Falkner and Miranda C. Parker and Rukiye Altın and J. Börstler and Sophia Krause-Levy and Katrin Kunz and Tracy M. Maniapoto and Andrew Petersen and Masoumeh Rahimi and Spruha Satavlekar and Naaz Sibia},\n booktitle = {ITiCSE-WGR},\n journal = {2025 Working Group Reports on Innovation and Technology in Computer Science Education},\n title = {Cards for Alternative Research Design (CARD): Refining and Evolving a Research Knowledge Development Activity for Computer Science Education},\n year = {2025}\n}",
+            "publicationTypes": [
+                "Book",
+                "JournalArticle"
+            ],
+            "journal": "2025 Working Group Reports on Innovation and Technology in Computer Science Education"
+        },
+        {
             "paperId": "2b3b5b2d4519f8eda97d0235b5331b8d3481300c",
             "year": "2025",
             "title": "Beyond Autocomplete: Designing CopilotLens Towards Transparent and Explainable AI Coding Agents",
@@ -1464,6 +1601,38 @@
             "abstract": "Self-explanation deepens understanding by giving learners an opportunity to reflect on what they are learning in a structured way. However, many students struggle to engage in it effectively. We investigate whether large language models (LLMs) can scaffold self-explanations in a flipped computer organization course. In an A/B test, one group used a fixed prompt to compare their explanations with an expert's, while another engaged in an interactive dialogue with an LLM to identify gaps. Although the overall quality of the explanation did not differ significantly between conditions, some students (non-native English speakers and women) reported greater comfort and perceived value when using the LLM.",
             "publicationDate": "2025-06-13",
             "bibtex": "@Book{Wen2025EnhancingSI,\n author = {Jessica Wen and Angela Zavaleta Bernuy and Naaz Sibia and Andrew Petersen and Michael Liut},\n booktitle = {Annual Conference on Innovation and Technology in Computer Science Education},\n journal = {Proceedings of the 30th ACM Conference on Innovation and Technology in Computer Science Education V. 2},\n title = {Enhancing Self-Explanation in Student Learning Through Large Language Models},\n year = {2025}\n}",
+            "publicationTypes": [
+                "Book",
+                "JournalArticle",
+                "Conference"
+            ],
+            "journal": "Proceedings of the 30th ACM Conference on Innovation and Technology in Computer Science Education V. 2"
+        },
+        {
+            "paperId": "724902ff7509f6cab7f343410cb32158bbe24c33",
+            "year": "2025",
+            "title": "Exploring, Refining and Evolving a Research Knowledge Development Activity for Computer Science Education",
+            "author": [
+                "Nickolas J. G. Falkner",
+                "Miranda C. Parker",
+                "Rukiye Altın",
+                "J. Börstler",
+                "Sophia Krause-Levy",
+                "Katrin Kunz",
+                "Tracy M. Maniapoto",
+                "Andrew Petersen",
+                "Masoumeh Rahimi",
+                "Spruha Satavlekar",
+                "Naaz Sibia"
+            ],
+            "ENTRYTYPE": "article",
+            "ID": "10.1145/3724389.3731284",
+            "doi": "10.1145/3724389.3731284",
+            "url": "https://doi.org/10.1145/3724389.3731284",
+            "semanticScholarUrl": "https://www.semanticscholar.org/paper/724902ff7509f6cab7f343410cb32158bbe24c33",
+            "abstract": "One of the most important choices a researcher makes is selecting a research paradigm and methodology, without which they will be hampered in their search for knowledge and answers. Ideally, researchers consider all possible approaches and select the most appropriate one, but several factors work against this: time, familiarity with certain approaches, and the uncertainty of the benefit of change. Computer Science Education Research draws from many research disciplines, exposing new possibilities that may not be seized due to these constraints. The Research Alternatives Exercise is designed to expand researchers' awareness of different research approaches through a rapid, card-based prototyping exercise. The card-based approach reduces the formality and potentially confrontational aspects of being asked to consider new approaches, allowing participants to examine their current research and plans through different paradigms, methodologies, and constraints, without it being a direct criticism of their current choices. This can increase the level of understanding of research framing and practice, strengthening the arguments for using a given approach and introducing valid arguments to adopt different approaches, with low time investment.",
+            "publicationDate": "2025-06-13",
+            "bibtex": "@Book{Falkner2025ExploringRA,\n author = {Nickolas J. G. Falkner and Miranda C. Parker and Rukiye Altın and J. Börstler and Sophia Krause-Levy and Katrin Kunz and Tracy M. Maniapoto and Andrew Petersen and Masoumeh Rahimi and Spruha Satavlekar and Naaz Sibia},\n booktitle = {Annual Conference on Innovation and Technology in Computer Science Education},\n journal = {Proceedings of the 30th ACM Conference on Innovation and Technology in Computer Science Education V. 2},\n title = {Exploring, Refining and Evolving a Research Knowledge Development Activity for Computer Science Education},\n year = {2025}\n}",
             "publicationTypes": [
                 "Book",
                 "JournalArticle",
@@ -2639,6 +2808,30 @@
             "booktitle": "CSEDM@EDM",
             "volume": "3796",
             "publisher": "CEUR-WS.org"
+        },
+        {
+            "paperId": "791e18f63d381abd8cced271c9063bc0a7381bb9",
+            "year": "2024",
+            "title": "Turning Failures into Opportunities? Unexpected Outcomes of a Failure-Reframing Intervention",
+            "author": [
+                "Xiao-Lu Zhang",
+                "Naaz Sibia",
+                "V. Job",
+                "Andrew Petersen",
+                "Christina A. Bauer"
+            ],
+            "ENTRYTYPE": "article",
+            "ID": "10.21203/rs.3.rs-5660898/v1",
+            "doi": "10.21203/rs.3.rs-5660898/v1",
+            "url": "https://doi.org/10.21203/rs.3.rs-5660898/v1",
+            "semanticScholarUrl": "https://www.semanticscholar.org/paper/791e18f63d381abd8cced271c9063bc0a7381bb9",
+            "abstract": "Reframing failures as an opportunity for learning rather than a sign of �xed ability is a prominent element in a variety of growth mindset interventions – interventions that have enhanced people’s performance, interest, and well-being by highlighting that people can grow their abilities. We investigated the isolated effect of this treatment. Would an intervention solely focusing on reframing failures improve outcomes? To test this, we conducted a reframing-failure intervention in a longitudinal randomized-controlled experiment with a relatively large sample of students (N = 389) in a competitive computer science program over one semester. Surprisingly, the intervention did not have any signi�cant positive effects. Exploratory analyses even show evidence of negative effects on students’ well-being. Possible explanations for �ndings are discussed. Broadly, results point to potential limitations of isolated reframing-failure messages.",
+            "openAccessPdfUrl": "https://www.researchsquare.com/article/rs-5660898/latest.pdf",
+            "bibtex": "@Article{Zhang2024TurningFI,\n author = {Xiao-Lu Zhang and Naaz Sibia and V. Job and Andrew Petersen and Christina A. Bauer},\n booktitle = {Research Square},\n journal = {Research Square},\n title = {Turning Failures into Opportunities? Unexpected Outcomes of a Failure-Reframing Intervention},\n year = {2024}\n}",
+            "publicationTypes": [
+                "Study"
+            ],
+            "journal": "Research Square"
         }
     ],
     "2023": [
