@@ -431,7 +431,7 @@ export const currentGraduateStudents = [
     'M.Eng. Student',
     'McMaster University',
     {
-      aliases: ['Zezhu Yu', 'Sam Yu'],
+      aliases: ['Zezhu Yu', 'Ze-Zhu Yu', 'Sam Yu'],
       publicationName: 'Zezhu Yu',
       image: zezhuYu,
       bio: 'Zezhu (Sam) Yu is an M.Eng. student at McMaster University and a graduate researcher with the CORE Lab. His work investigates how small language models and retrieval-augmented generation can provide practical, resource-conscious support in computer science courses.',
@@ -999,6 +999,7 @@ export const facultyCollaborators = [
     'Associate Professor; Director, METALS',
     'Carnegie Mellon University',
     {
+      aliases: ['John C. Stamper'],
       image: johnStamperPhoto,
       bio: 'John Stamper is an Associate Professor in Carnegie Mellon University’s Human-Computer Interaction Institute and Director of the METALS program. His research focuses on educational data mining, intelligent tutoring systems, and data-driven learning technologies, and includes leadership of the PSLC DataShop educational data repository.',
       website: 'https://hcii.cmu.edu/people/john-stamper',
@@ -1041,6 +1042,7 @@ export const externalStudentsIndustryCollaborators = [
     'Ph.D. Student, Human-Computer Interaction',
     'Carnegie Mellon University',
     {
+      aliases: ['Rui-Wei Xiao'],
       image: ruiweiXiaoPhoto,
       bio: 'Ruiwei Xiao is a Ph.D. student in Carnegie Mellon University’s Human-Computer Interaction Institute. Her research combines intelligent tutoring systems, computing education, AI literacy, and the design of productive learner–AI collaboration.',
       website: 'https://hcii.cmu.edu/people/ruiwei-xiao',
