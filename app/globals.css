@@ -187,25 +187,36 @@ h3 {
   animation: duck-burst-up both;
 }
 
-/* Holiday snow in the footer. Heights are in cqh, so a flake crosses the whole
-   footer however tall it wraps. The resting transform only shows when reduced
-   motion cuts the fall short. */
-@keyframes footer-snowfall {
+/* Snow or confetti in the footer (FooterFall.jsx). Heights are in cqh, so a
+   piece crosses the whole footer however tall it wraps. The resting transform
+   only shows when reduced motion cuts the fall short. */
+@keyframes footer-fall {
   from {
     transform: translate(0, -1.5rem) rotate(0deg);
   }
   to {
-    transform: translate(var(--flake-drift), 100cqh) rotate(180deg);
+    transform: translate(var(--piece-drift), 100cqh) rotate(180deg);
   }
 }
 
-.footer-snow {
+/* A strip of paper turning over as it comes down. */
+@keyframes confetti-flutter {
+  to {
+    transform: rotateX(360deg);
+  }
+}
+
+.footer-fall {
   container-type: size;
 }
 
-.footer-flake {
-  transform: translateY(var(--flake-rest));
-  animation: footer-snowfall linear infinite;
+.footer-piece {
+  transform: translateY(var(--piece-rest));
+  animation: footer-fall linear infinite;
+}
+
+.confetti-flutter {
+  animation: confetti-flutter linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

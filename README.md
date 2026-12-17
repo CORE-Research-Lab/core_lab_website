@@ -71,7 +71,7 @@ The page curl comes from [`@gullabs/flipbook-core`](https://github.com/gul-labs/
 
 ## Holiday Theme
 
-Two seasons turn themselves on and off, every year, by each visitor's local date: Christmas (December 1 to 31) and New Year (January 1 and 2). No deploy is needed. Their dates and wording are in `data/holiday/index.js`. To override the dates, set `mode` there to `'christmas'`, `'newYear'`, or `'off'` and deploy.
+Two seasons turn themselves on and off, every year, by each visitor's local date: Christmas (December 1 to 31) and New Year (January 1 to 4). No deploy is needed. Their dates and wording are in `data/holiday/index.js`. To override the dates, set `mode` there to `'christmas'`, `'newYear'`, or `'off'` and deploy.
 
 To preview a season at any time, add it to a page's address: `/?holiday=newYear`, `/?holiday=christmas`, or `/?holiday=off`. It lasts until the page is reloaded without it.
 
@@ -89,8 +89,9 @@ At Christmas:
 At New Year:
 
 - **Every page** – a greeting strip, and fireworks once per page load that end by spelling out the year. Clicking the greeting sets them off again.
+- **Page titles** – each has a New Year drawing in place of its Christmas one.
 - **Homepage** – the title wears a party hat.
-- **Footer** – clicking the logo drops the ball on a count of three, which lets out a burst of ducks in party hats with confetti from both sides.
+- **Footer** – confetti falls behind the text, in place of the snow. Clicking the logo drops the ball on a count of three, which lets out a burst of ducks in party hats with confetti from both sides.
 
 Visitors who prefer reduced motion never see the automatic flight or fireworks. Clicking the greeting shows them a still Santa, or the year, instead.
 

@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import { FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa'
-import FooterSnow from '@/Components/Holiday/FooterSnow'
+import { FooterConfetti, FooterSnow } from '@/Components/Holiday/FooterFall'
 import { contactEmails, navigationItems } from '@/data/navigation'
+import CurrentYear from './CurrentYear'
 import FooterEasterEgg from './FooterEasterEgg'
 
 const mapLinks = [
@@ -12,11 +13,10 @@ const mapLinks = [
 const footerLinks = navigationItems.filter((item) => item.href !== '#contactus')
 
 const Footer = () => {
-  const currentYear = new Date().getFullYear()
-
   return (
     <footer className='scroll-anchor relative bg-slate-950 text-slate-100' id='contactus'>
       <FooterSnow />
+      <FooterConfetti />
       <div className='page-shell relative py-14'>
         <div className='grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.85fr]'>
           <section aria-labelledby='footer-lab'>
@@ -80,7 +80,7 @@ const Footer = () => {
         </div>
 
         <div className='mt-10 border-t border-white/10 pt-6 text-sm text-slate-400 sm:flex sm:items-center sm:justify-between'>
-          <p>&copy; {currentYear} CORE Lab.</p>
+          <p>&copy; <CurrentYear builtYear={new Date().getFullYear()} /> CORE Lab.</p>
           <ul className='mt-4 flex flex-wrap gap-x-5 gap-y-2 sm:mt-0'>
             {footerLinks.map((item) => (
               <li key={item.href}>

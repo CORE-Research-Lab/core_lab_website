@@ -17,7 +17,7 @@ export const holiday = {
     },
     newYear: {
       firstDay: '01/01',
-      lastDay: '01/02',
+      lastDay: '01/04',
       greeting: 'Happy New Year from the CORE Lab!',
     },
   },

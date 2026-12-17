@@ -1,8 +1,12 @@
+import RubberDuck from '@/Components/UI/RubberDuck'
+
 const RED = '#c81e2b'
 const GREEN = '#15803d'
 const GREEN_DARK = '#166534'
 const GOLD = '#e0a526'
 const NAVY = '#0b3a72'
+const PINK = '#db2777'
+const VIOLET = '#7c3aed'
 const SNOW = '#f5f9ff'
 const SNOW_LINE = '#8fa6c4'
 
@@ -46,7 +50,7 @@ const books = [
   { width: 14, color: GOLD },
 ]
 
-const drawings = {
+const christmasDrawings = {
   // A snow team: one in a Santa hat, one in a mortarboard, one in a bobble hat.
   team: {
     viewBox: '0 0 118 70',
@@ -123,19 +127,106 @@ const drawings = {
   },
 }
 
-/** A small drawing that stands beside a page title. */
-export const HeaderArt = ({ name }) => {
-  const drawing = drawings[name]
-  if (!drawing) return null
+// A firework: rays around a centre, with a dot beyond the end of each.
+const Burst = ({ x, y, radius, color, accent, rays = 10 }) => (
+  <g transform={`translate(${x} ${y})`}>
+    {Array.from({ length: rays }, (_, index) => (
+      <g key={index} transform={`rotate(${(index * 360) / rays})`}>
+        <path d={`M0 ${-radius * 0.3}V${-radius * 0.72}`} stroke={color} strokeWidth='2.4' strokeLinecap='round' />
+        <circle cy={-radius * 0.95} r='1.7' fill={accent} />
+      </g>
+    ))}
+  </g>
+)
 
-  // The negative margin lets it rise into the space above the title, so the
-  // header keeps the height it has without it.
-  return (
-    <svg viewBox={drawing.viewBox} className='-mt-10 hidden h-16 w-auto shrink-0 sm:h-[4.75rem] christmas:block' aria-hidden='true'>
-      {drawing.content}
-    </svg>
-  )
+const confetti = [
+  [52, 22, RED, 20], [63, 9, GOLD, -30], [70, 30, NAVY, 50], [80, 14, GREEN, 10], [88, 33, PINK, -20],
+  [57, 37, GREEN, 70], [76, 46, GOLD, 35], [92, 20, VIOLET, 60], [66, 50, VIOLET, -50], [45, 9, PINK, 40],
+]
+
+const newYearDrawings = {
+  // The lab's ducks, dressed for the party.
+  team: {
+    viewBox: '0 0 126 70',
+    content: (
+      <>
+        <RubberDuck size={42} x={0} y={32} hat='party' />
+        <RubberDuck size={42} x={84} y={32} hat='party' />
+        <RubberDuck size={52} x={37} y={23} hat='party' />
+      </>
+    ),
+  },
+  // A party popper going off, for everything being launched.
+  projects: {
+    viewBox: '0 0 100 70',
+    content: (
+      <>
+        <path d='M6 68 24 26q14 6 22 22z' fill={VIOLET} />
+        <path d='m19.500 36.500 17 16.500M13 51.500 25 60' stroke={GOLD} strokeWidth='5' />
+        <ellipse cx='35' cy='37' rx='15.500' ry='6' transform='rotate(45 35 37)' fill='#4c1d95' />
+        <g fill='none' strokeWidth='2.600' strokeLinecap='round'>
+          <path d='M38 31c2-8-5-10-1-18' stroke={RED} />
+          <path d='M41 34c9-3 7-13 17-15' stroke={NAVY} />
+          <path d='M43 39c8 4 13-4 21 1' stroke={GREEN} />
+        </g>
+        {confetti.map(([x, y, color, tilt]) => (
+          <rect key={`${x}-${y}`} x={x} y={y} width='6' height='3.600' rx='0.6' fill={color} transform={`rotate(${tilt} ${x} ${y})`} />
+        ))}
+      </>
+    ),
+  },
+  // A fresh book, with fireworks coming off the page.
+  publications: {
+    viewBox: '0 0 88 76',
+    content: (
+      <>
+        <path d='M44 52V37' stroke={GOLD} strokeWidth='2' strokeLinecap='round' strokeDasharray='1 4' />
+        <Burst x={44} y={19} radius={19} color={RED} accent={GOLD} rays={12} />
+        <Burst x={16} y={33} radius={12} color={NAVY} accent={PINK} rays={8} />
+        <Burst x={72} y={33} radius={12} color={GREEN} accent={VIOLET} rays={8} />
+        <path d='M4 54q21-7 40 3 19-10 40-3v20q-21-6-40 2-19-8-40-2z' fill={NAVY} />
+        <path d='M8 51q19-6 36 4v16q-17-8-36-3zM80 51q-19-6-36 4v16q17-8 36-3z' fill='#fffaf0' stroke='#b9c7dc' strokeWidth='1.200' strokeLinejoin='round' />
+        <path d='M14 56q12-2 24 3M14 61q12-2 24 3M74 56q-12-2-24 3M74 61q-12-2-24 3' fill='none' stroke='#9fb2cc' strokeWidth='1.600' strokeLinecap='round' />
+      </>
+    ),
+  },
+  // The same palette as at Christmas, with a lit sparkler for a brush.
+  artwork: {
+    viewBox: '0 0 92 70',
+    content: (
+      <>
+        <path d='M8 48c-2-18 16-30 38-28 20 2 32 14 30 27-2 11-14 8-20 11-5 3 0 9-9 10C28 70 10 64 8 48z' fill='#e3b98a' stroke='#b98a55' strokeWidth='1.6' />
+        <ellipse cx='50' cy='51' rx='5' ry='4' fill='#fff' stroke='#b98a55' strokeWidth='1.4' />
+        <circle cx='21' cy='46' r='5.5' fill={VIOLET} />
+        <circle cx='29' cy='32' r='5.5' fill={PINK} />
+        <circle cx='45' cy='29' r='5' fill={GOLD} />
+        <circle cx='31' cy='57' r='5' fill={NAVY} />
+        <path d='M53 56 75 18' stroke='#64748b' strokeWidth='3' strokeLinecap='round' />
+        <Burst x={76} y={15} radius={15} color={GOLD} accent={RED} rays={12} />
+        <circle cx='76' cy='15' r='3.400' fill='#fde047' />
+      </>
+    ),
+  },
 }
+
+// Each only shows in its own season. The negative margin lets a drawing rise
+// into the space above the title, so the header keeps the height it has
+// without one.
+const artClasses = '-mt-10 hidden h-16 w-auto shrink-0 sm:h-[4.75rem]'
+
+const Drawing = ({ drawing, className }) => drawing && (
+  <svg viewBox={drawing.viewBox} className={`${artClasses} ${className}`} aria-hidden='true'>
+    {drawing.content}
+  </svg>
+)
+
+/** A small drawing that stands beside a page title, one for each season. */
+export const HeaderArt = ({ name }) => (
+  <>
+    <Drawing drawing={christmasDrawings[name]} className='christmas:block' />
+    <Drawing drawing={newYearDrawings[name]} className='new-year:block' />
+  </>
+)
 
 /** A party hat for New Year's Day, worn the same way as LetterHat. */
 export const LetterPartyHat = () => (
