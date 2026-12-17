@@ -1,6 +1,8 @@
 "use client"
 
 import { useState } from 'react'
+import { CardButton, HandsOnCard } from './HandsOnCard'
+import { makeRandom } from './seededRandom.mjs'
 
 const RADIUS = 92
 const BACKDROP = '#002a5c'
@@ -9,18 +11,6 @@ const BACKDROP = '#002a5c'
 const folds = Array.from({ length: 12 }, (_, index) =>
   `rotate(${Math.floor(index / 2) * 60})${index % 2 ? ' scale(1 -1)' : ''}`,
 )
-
-// Seeded, so the server and the browser cut the same first snowflake.
-const makeRandom = (seed) => {
-  let state = seed * 0x9e3779b1
-
-  return () => {
-    state = (state + 0x6d2b79f5) | 0
-    let t = Math.imul(state ^ (state >>> 15), 1 | state)
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
-}
 
 const round = (value) => value.toFixed(1)
 
@@ -58,14 +48,14 @@ const cutWedge = (seed) => {
   return { paper: `M0 0L${rim.join('L')}z`, along: snips(16), across: snips(24) }
 }
 
-/** An extra card for the artwork page, where the visitor is the artist. */
 const SnowflakeCutter = () => {
   const [seed, setSeed] = useState(1)
   const { paper, along, across } = cutWedge(seed)
 
   return (
-    <figure className='flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm'>
-      <div className='relative aspect-4/3 w-full bg-brand-dark'>
+    <HandsOnCard
+      description='Fold, snip, unfold. Every paper snowflake comes out different.'
+      picture={
         <svg viewBox='-100 -100 200 200' className='absolute inset-0 size-full p-4' role='img' aria-label='A paper snowflake'>
           {/* All the paper first, so no wedge's edge shows through a hole. */}
           {folds.map((transform) => (
@@ -78,21 +68,10 @@ const SnowflakeCutter = () => {
             </g>
           ))}
         </svg>
-      </div>
-      <figcaption className='flex flex-1 flex-col items-start p-5'>
-        <h2 className='text-base font-semibold text-brand'>Artist: You</h2>
-        <p className='mt-2 text-sm leading-6 text-slate-600'>
-          Fold, snip, unfold. Every paper snowflake comes out different.
-        </p>
-        <button
-          type='button'
-          onClick={() => setSeed((current) => current + 1)}
-          className='mt-4 cursor-pointer rounded-lg border border-brand/25 bg-white px-4 py-2 text-sm font-semibold text-brand transition-colors hover:border-brand hover:bg-brand-soft'
-        >
-          Cut another snowflake
-        </button>
-      </figcaption>
-    </figure>
+      }
+    >
+      <CardButton onClick={() => setSeed((current) => current + 1)}>Cut another snowflake</CardButton>
+    </HandsOnCard>
   )
 }
 

@@ -74,10 +74,11 @@ The page curl comes from [`@gullabs/flipbook-core`](https://github.com/gul-labs/
 Turn the holiday theme on or off with `enabled` in `data/holiday/index.js`, then deploy. The same file holds the greeting and the sleigh's banner text.
 
 - **Every page** – a greeting strip above the navbar. Clicking it sends Santa across the screen.
+- **Footer** – slow snow falls behind the text, and holds still for visitors who prefer reduced motion.
 - **Page titles** – a small drawing beside each one, set by the page's `holidayArt` and drawn in `Components/Holiday/HeaderArt.jsx`. The homepage title wears a Santa hat.
 - **Homepage** – Santa and his reindeer also fly past on their own, once per page load.
 - **Team page** – a string of lights, and each photo hangs in its card like an ornament.
-- **Lab Artwork** – each piece is tied with a ribbon, and an extra card cuts paper snowflakes.
+- **Lab Artwork** – each piece is tied with a ribbon, and four interactive cards join them: cut a paper snowflake, doodle a name card, trim a tree, and make sticky-note window art. `handsOnCards` in `app/artwork/page.js` sets where they sit. Nothing a visitor makes is saved or sent anywhere.
 
 Visitors who prefer reduced motion never see the automatic flight, and clicking the greeting shows them a still Santa instead.
 

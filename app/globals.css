@@ -123,6 +123,27 @@ h3 {
   animation-direction: alternate-reverse;
 }
 
+/* Holiday snow in the footer. Heights are in cqh, so a flake crosses the whole
+   footer however tall it wraps. The resting transform only shows when reduced
+   motion cuts the fall short. */
+@keyframes footer-snowfall {
+  from {
+    transform: translate(0, -1.5rem) rotate(0deg);
+  }
+  to {
+    transform: translate(var(--flake-drift), 100cqh) rotate(180deg);
+  }
+}
+
+.footer-snow {
+  container-type: size;
+}
+
+.footer-flake {
+  transform: translateY(var(--flake-rest));
+  animation: footer-snowfall linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
