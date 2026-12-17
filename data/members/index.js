@@ -72,6 +72,7 @@ import mattWittmannPhoto from './assets/matt_wittmann_pfp.jpg'
 import barthelemyMatakonPhoto from './assets/barthelemy_matakon_pfp.jpg'
 import afekAmiriPhoto from './assets/afek_amiri_pfp.jpg'
 import carolinePechenikPhoto from './assets/caroline_pechenik_pfp.jpg'
+import aayushPatelPhoto from './assets/aayush_patel_pfp.jpg'
 
 export const normalizeMemberName = (name) => String(name || '').trim().toLowerCase()
 
@@ -546,6 +547,7 @@ export const currentUndergraduateStudents = [
     'Undergraduate Student',
     'University of Toronto Mississauga',
     {
+      image: aayushPatelPhoto,
       bio: 'Aayush is an upper-year Computer Science student at the University of Toronto Mississauga. His interests include improving students\' use of generative AI in classrooms and designing instructional materials to elevate student outcomes.',
       email: 'aayush.patel@mail.utoronto.ca',
       linkedin: 'https://www.linkedin.com/in/aayush-patel05/',

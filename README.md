@@ -71,7 +71,7 @@ The page curl comes from [`@gullabs/flipbook-core`](https://github.com/gul-labs/
 
 ## Holiday Theme
 
-Two seasons turn themselves on and off, every year, by each visitor's local date: Christmas (December 1 to 31) and New Year (January 1 to 4). No deploy is needed. Their dates and wording are in `data/holiday/index.js`. To override the dates, set `mode` there to `'christmas'`, `'newYear'`, or `'off'` and deploy.
+Two seasons turn themselves on and off, every year, by each visitor's local date: Christmas (December 1 to 30) and New Year (December 31 to January 4). No deploy is needed. Their dates and wording are in `data/holiday/index.js`. To override the dates, set `mode` there to `'christmas'`, `'newYear'`, or `'off'` and deploy.
 
 To preview a season at any time, add it to a page's address: `/?holiday=newYear`, `/?holiday=christmas`, or `/?holiday=off`. It lasts until the page is reloaded without it.
 
