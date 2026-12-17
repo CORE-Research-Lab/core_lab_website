@@ -662,21 +662,33 @@ export const softwareDevelopers = [
       linkedin: 'https://ca.linkedin.com/in/rhettamin',
     }
   ),
+]
+
+export const formerSoftwareDevelopers = [
   basicProfile(
     'Josh Barkovic',
     'josh_barkovic',
-    'Software Developer',
+    'Former Software Developer',
     'CORE Lab',
     {
       image: joshuaPhoto,
       aliases: ['Joshua Barkovic'],
-      bio: 'Josh is a software developer with the CORE Lab and a McMaster University software engineering alumnus. His graduate research focused on fault-aware sensor fusion and autonomous-vehicle safety, complementing his experience building production software systems.',
+      bio: 'Josh is a former CORE Lab software developer and a McMaster University software engineering alumnus. His graduate research focused on fault-aware sensor fusion and autonomous-vehicle safety, complementing his experience building production software systems.',
       linkedin: 'https://ca.linkedin.com/in/jbarkovic',
     }
   ),
-]
-
-export const formerSoftwareDevelopers = [
+  basicProfile(
+    'Yuvaansh Kapila',
+    'yuvaansh_kapila',
+    'Former Student Developer',
+    'CORE Lab',
+    {
+      image: yuvaanshKapilaPhoto,
+      bio: 'Yuvaansh is a high-school student developer and volunteer with the CORE Lab. His interests include web technologies, artificial intelligence, accessibility, and conversational tools that make digital experiences more accessible.',
+      website: 'https://yuvaanshkapila.xyz/',
+      linkedin: 'https://ca.linkedin.com/in/yuvaansh-kapila-3b4bab364',
+    }
+  ),
   basicProfile(
     'Matt Wittmann',
     'matt_wittmann',
@@ -1084,18 +1096,6 @@ export const externalStudentsIndustryCollaborators = [
       bio: 'Afek is a Ph.D. student in security-by-design at the University of Toulouse. Her research spans AI4Security, Security4AI, Model-Driven Engineering, and Spec-Driven Development.',
       website: 'https://github.com/AfekAmiri',
       linkedin: 'https://www.linkedin.com/in/afek-amiri/',
-    }
-  ),
-  basicProfile(
-    'Yuvaansh Kapila',
-    'yuvaansh_kapila',
-    'Student Developer; External Collaborator',
-    'CORE Lab',
-    {
-      image: yuvaanshKapilaPhoto,
-      bio: 'Yuvaansh is a student developer and external collaborator with the CORE Lab. His interests include web technologies, artificial intelligence, accessibility, and conversational tools that make digital experiences more accessible.',
-      website: 'https://yuvaanshkapila.xyz/',
-      linkedin: 'https://ca.linkedin.com/in/yuvaansh-kapila-3b4bab364',
     }
   ),
 ]
