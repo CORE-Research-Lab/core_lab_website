@@ -71,16 +71,28 @@ The page curl comes from [`@gullabs/flipbook-core`](https://github.com/gul-labs/
 
 ## Holiday Theme
 
-Turn the holiday theme on or off with `enabled` in `data/holiday/index.js`, then deploy. The same file holds the greeting and the sleigh's banner text.
+Two seasons turn themselves on and off, every year, by each visitor's local date: Christmas (December 1 to 31) and New Year (January 1 and 2). No deploy is needed. Their dates and wording are in `data/holiday/index.js`. To override the dates, set `mode` there to `'christmas'`, `'newYear'`, or `'off'` and deploy.
+
+To preview a season at any time, add it to a page's address: `/?holiday=newYear`, `/?holiday=christmas`, or `/?holiday=off`. It lasts until the page is reloaded without it.
+
+The pages are static, so the decorations are always in the HTML and the visitor's browser decides which to show (`lib/holiday.mjs`). New decorations need the `christmas:` or `new-year:` Tailwind variant, for example `hidden christmas:block`; client components can call `getCurrentHoliday()`.
+
+At Christmas:
 
 - **Every page** – a greeting strip above the navbar. Clicking it sends Santa across the screen.
-- **Footer** – slow snow falls behind the text, and holds still for visitors who prefer reduced motion.
+- **Footer** – slow snow falls behind the text, and holds still for visitors who prefer reduced motion. The ducks behind the logo wear Santa hats.
 - **Page titles** – a small drawing beside each one, set by the page's `holidayArt` and drawn in `Components/Holiday/HeaderArt.jsx`. The homepage title wears a Santa hat.
 - **Homepage** – Santa and his reindeer also fly past on their own, once per page load.
 - **Team page** – a string of lights, and each photo hangs in its card like an ornament.
 - **Lab Artwork** – each piece is tied with a ribbon, and four interactive cards join them: cut a paper snowflake, doodle a name card, trim a tree, and make sticky-note window art. `holidayGrid` in `app/artwork/page.js` sets the order, and any piece it leaves out is hidden while the theme is on. Nothing a visitor makes is saved or sent anywhere.
 
-Visitors who prefer reduced motion never see the automatic flight, and clicking the greeting shows them a still Santa instead.
+At New Year:
+
+- **Every page** – a greeting strip, and fireworks once per page load that end by spelling out the year. Clicking the greeting sets them off again.
+- **Homepage** – the title wears a party hat.
+- **Footer** – clicking the logo drops the ball on a count of three, which lets out a burst of ducks in party hats with confetti from both sides.
+
+Visitors who prefer reduced motion never see the automatic flight or fireworks. Clicking the greeting shows them a still Santa, or the year, instead.
 
 ## Updating Publications
 Publication metadata can be synced from Semantic Scholar:

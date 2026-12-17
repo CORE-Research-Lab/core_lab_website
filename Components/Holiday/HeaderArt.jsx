@@ -131,18 +131,31 @@ export const HeaderArt = ({ name }) => {
   // The negative margin lets it rise into the space above the title, so the
   // header keeps the height it has without it.
   return (
-    <svg viewBox={drawing.viewBox} className='-mt-10 h-16 w-auto shrink-0 sm:h-[4.75rem]' aria-hidden='true'>
+    <svg viewBox={drawing.viewBox} className='-mt-10 hidden h-16 w-auto shrink-0 sm:h-[4.75rem] christmas:block' aria-hidden='true'>
       {drawing.content}
     </svg>
   )
 }
+
+/** A party hat for New Year's Day, worn the same way as LetterHat. */
+export const LetterPartyHat = () => (
+  <svg
+    viewBox='0 0 40 48'
+    className='absolute -left-[0.14em] -top-[0.5em] hidden w-[0.58em] -rotate-[20deg] new-year:block'
+    aria-hidden='true'
+  >
+    <path d='M5 43 20 8l15 35q-15 6-30 0z' fill='#7c3aed' />
+    <path d='m14.500 23 9-5.500M9.500 35 28 24M19 45.500 32.500 36' stroke='#fde047' strokeWidth='3.500' />
+    <circle cx='20' cy='7' r='5.500' fill='#ec4899' />
+  </svg>
+)
 
 /** A Santa hat hooked on the first letter of a heading. Sized in em, so it
     follows the fluid type; the heading needs `relative`. */
 export const LetterHat = () => (
   <svg
     viewBox='0 0 60 44'
-    className='absolute -left-[0.2em] -top-[0.36em] w-[0.86em] -rotate-[16deg]'
+    className='absolute hidden christmas:block -left-[0.2em] -top-[0.36em] w-[0.86em] -rotate-[16deg]'
     aria-hidden='true'
   >
     <path d='M10 34C10 10 34-2 54 17c-6-2-10 0-12 4l4 13z' fill={RED} />

@@ -3,7 +3,8 @@ import "./globals.css";
 import Navbar from "@/Components/Navbar/Navbar";
 import Footer from "@/Components/Footer/Footer";
 import HolidayGreeting from "@/Components/Holiday/HolidayGreeting";
-import { holiday } from "@/data/holiday";
+import NewYearGreeting from "@/Components/Holiday/NewYearGreeting";
+import { holidayScript } from "@/lib/holiday.mjs";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -36,7 +37,11 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="scroll-smooth" data-scroll-behavior="smooth">
+    // The holiday script adds an attribute to <html> before React takes over.
+    <html lang="en" className="scroll-smooth" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: holidayScript }} />
+      </head>
       <body
         suppressHydrationWarning
         className={`${geistSans.variable} flex min-h-screen flex-col bg-white text-slate-900 antialiased`}
@@ -47,7 +52,8 @@ export default function RootLayout({ children }) {
         >
           Skip to content
         </a>
-        {holiday.enabled && <HolidayGreeting />}
+        <HolidayGreeting />
+        <NewYearGreeting />
         <Navbar />
         {/* grow keeps the footer at the bottom on short pages such as 404 */}
         <main id="main" className="grow">{children}</main>

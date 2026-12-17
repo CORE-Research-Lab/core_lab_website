@@ -5,6 +5,7 @@ import { CardButton, HandsOnCard } from './HandsOnCard'
 
 const CENTER = 160
 const MAX_ORNAMENTS = 80
+const SPOT_CANDIDATES = 60
 const colors = ['#ef4444', '#facc15', '#60a5fa', '#f472b6', '#ffffff', '#fb923c']
 
 // Each tier is a triangle; `half` is half its width at the bottom.
@@ -18,12 +19,24 @@ const isOnTree = (x, y) =>
   tiers.some(({ top, bottom, half }) =>
     y > top && y < bottom - 3 && Math.abs(x - CENTER) < (half * (y - top)) / (bottom - top) - 4)
 
-const findSpot = () => {
+const randomSpot = () => {
   for (;;) {
     const x = CENTER - 84 + Math.random() * 168
     const y = 38 + Math.random() * 160
     if (isOnTree(x, y)) return { x, y }
   }
+}
+
+// Of a handful of random spots, the one farthest from every ornament already
+// up: the tree fills evenly, without looking like a grid.
+const findOpenSpot = (ornaments) => {
+  const distanceToNearest = (spot) =>
+    Math.min(...ornaments.map(({ x, y }) => Math.hypot(x - spot.x, y - spot.y)))
+
+  return Array.from({ length: SPOT_CANDIDATES }, randomSpot)
+    .map((spot) => ({ spot, distance: distanceToNearest(spot) }))
+    .reduce((best, candidate) => (candidate.distance > best.distance ? candidate : best))
+    .spot
 }
 
 const starterOrnaments = [
@@ -82,7 +95,7 @@ const TreeTrimmer = () => {
         </svg>
       }
     >
-      <CardButton onClick={() => hang(findSpot())} disabled={isFull}>Hang an ornament</CardButton>
+      <CardButton onClick={() => hang(findOpenSpot(ornaments))} disabled={isFull}>Hang an ornament</CardButton>
       <CardButton onClick={() => setOrnaments([])} disabled={ornaments.length === 0}>Start over</CardButton>
     </HandsOnCard>
   )

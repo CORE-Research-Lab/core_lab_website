@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa'
 import FooterSnow from '@/Components/Holiday/FooterSnow'
-import { holiday } from '@/data/holiday'
 import { contactEmails, navigationItems } from '@/data/navigation'
 import FooterEasterEgg from './FooterEasterEgg'
 
@@ -17,7 +16,7 @@ const Footer = () => {
 
   return (
     <footer className='scroll-anchor relative bg-slate-950 text-slate-100' id='contactus'>
-      {holiday.enabled && <FooterSnow />}
+      <FooterSnow />
       <div className='page-shell relative py-14'>
         <div className='grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.85fr]'>
           <section aria-labelledby='footer-lab'>

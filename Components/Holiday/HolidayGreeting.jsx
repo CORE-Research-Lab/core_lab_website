@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { FaSnowflake } from 'react-icons/fa'
 import { holiday } from '@/data/holiday'
+import { getCurrentHoliday, prefersReducedMotion } from '@/lib/holiday.mjs'
+import GreetingStrip from './GreetingStrip'
 import SantaSleigh from './SantaSleigh'
 
 const FIRST_FLIGHT_DELAY_MS = 900
@@ -13,16 +15,13 @@ const PARKED_MS = 4000
 // someone navigates back to it. Clicking the greeting calls him on any page.
 let hasFlown = false
 
-const prefersReducedMotion = () =>
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
 const HolidayGreeting = () => {
   const pathname = usePathname()
   // null, 'flying', or 'parked' (the reduced-motion version: he holds still)
   const [sleigh, setSleigh] = useState(null)
 
   useEffect(() => {
-    if (pathname !== '/' || hasFlown || prefersReducedMotion()) return
+    if (getCurrentHoliday() !== 'christmas' || pathname !== '/' || hasFlown || prefersReducedMotion()) return
 
     const timer = setTimeout(() => {
       hasFlown = true
@@ -45,26 +44,17 @@ const HolidayGreeting = () => {
   }
 
   return (
-    <>
-      <div className='bg-brand-dark text-center text-sm font-medium text-white'>
-        <button
-          type='button'
-          onClick={callSanta}
-          className='inline-flex cursor-pointer items-center gap-3 px-5 py-2 underline-offset-4 hover:underline focus-visible:outline-offset-[-4px] focus-visible:outline-white'
-        >
-          <FaSnowflake className='size-3.5 shrink-0 text-blue-200' aria-hidden='true' />
-          {holiday.greeting}
-          <FaSnowflake className='size-3.5 shrink-0 text-blue-200' aria-hidden='true' />
-        </button>
-      </div>
+    // Present but hidden all year, so search snippets are told to skip it.
+    <div className='hidden christmas:block' data-nosnippet>
+      <GreetingStrip icon={FaSnowflake} onClick={callSanta}>{holiday.seasons.christmas.greeting}</GreetingStrip>
       {sleigh && (
         <SantaSleigh
-          banner={holiday.banner}
+          banner={holiday.seasons.christmas.banner}
           parked={sleigh === 'parked'}
           onGone={() => setSleigh(null)}
         />
       )}
-    </>
+    </div>
   )
 }
 

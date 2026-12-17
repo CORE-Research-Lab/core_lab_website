@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Each applies during its season (see lib/holiday.mjs). */
+@custom-variant christmas (&:where(html[data-holiday='christmas'] *));
+@custom-variant new-year (&:where(html[data-holiday='newYear'] *));
+
 @theme {
   /* Brand palette — a single, cohesive navy identity */
   --color-brand: #0b3a72;
@@ -121,6 +125,66 @@ h3 {
 
 .reindeer-legs[data-legs='front'] {
   animation-direction: alternate-reverse;
+}
+
+/* New Year easter egg (BallDrop.jsx). The ball comes down its pole in step with
+   the three-second count. A duck's flight is split over two elements, sideways
+   and vertical, so the two together trace an arc. */
+:root {
+  --ball-rest: 34vh;
+}
+
+@keyframes ball-drop {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(var(--ball-rest));
+  }
+}
+
+@keyframes ball-leave {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes duck-burst-across {
+  to {
+    transform: translateX(var(--duck-across));
+  }
+}
+
+@keyframes duck-burst-up {
+  from {
+    transform: scale(0.3);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.5, 1);
+  }
+  35% {
+    transform: translateY(var(--duck-peak)) rotate(calc(var(--duck-spin) * 0.35));
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4);
+  }
+  to {
+    transform: translateY(85vh) rotate(var(--duck-spin));
+  }
+}
+
+.ball-drop {
+  animation: ball-drop 3s linear both;
+}
+
+.ball-landed {
+  animation:
+    ball-drop 3s linear both,
+    ball-leave 600ms ease-in 4.5s forwards;
+}
+
+.duck-burst-across {
+  animation: duck-burst-across linear both;
+}
+
+.duck-burst-up {
+  animation: duck-burst-up both;
 }
 
 /* Holiday snow in the footer. Heights are in cqh, so a flake crosses the whole

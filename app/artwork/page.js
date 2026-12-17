@@ -7,7 +7,6 @@ import NameCardMaker from '@/Components/Holiday/NameCardMaker';
 import SnowflakeCutter from '@/Components/Holiday/SnowflakeCutter';
 import StickyNoteWindow from '@/Components/Holiday/StickyNoteWindow';
 import TreeTrimmer from '@/Components/Holiday/TreeTrimmer';
-import { holiday } from '@/data/holiday';
 import PageHeader from '@/Components/UI/PageHeader';
 
 export const metadata = {
@@ -77,10 +76,13 @@ export default function ArtworkPage() {
         description={artworkSection.description}
         holidayArt='artwork'
       />
-      <div className='page-shell grid grid-cols-auto gap-6 pb-16'>
-        {holiday.enabled
-          ? holidayGrid.map(renderHolidayCard)
-          : artworkSection.items.map((artwork) => <ArtworkCard key={artwork.id} artwork={artwork} />)}
+      {/* Two arrangements, of which only one is ever displayed. */}
+      <div className='page-shell grid grid-cols-auto gap-6 pb-16 christmas:hidden'>
+        {artworkSection.items.map((artwork) => <ArtworkCard key={artwork.id} artwork={artwork} />)}
+        <SubmissionCard />
+      </div>
+      <div className='page-shell hidden grid-cols-auto gap-6 pb-16 christmas:grid' data-nosnippet>
+        {holidayGrid.map(renderHolidayCard)}
         <SubmissionCard />
       </div>
     </>

@@ -1,12 +1,17 @@
 const GOLD = '#e0a526'
-const baubleRings = ['ring-red-700', 'ring-emerald-700', 'ring-amber-400', 'ring-brand']
+const baubleRings = [
+  'christmas:ring-red-700',
+  'christmas:ring-emerald-700',
+  'christmas:ring-amber-400',
+  'christmas:ring-brand',
+]
 
 /** Hangs a round team photo from the top of its card like a tree ornament.
     The thread overshoots on purpose: the card clips it at its own edge. */
 export const MemberBauble = ({ index, children }) => (
-  <span className={`relative shrink-0 rounded-full ring-4 ${baubleRings[index % baubleRings.length]}`}>
+  <span className={`relative shrink-0 rounded-full christmas:ring-4 ${baubleRings[index % baubleRings.length]}`}>
     {children}
-    <span aria-hidden='true' className='absolute bottom-full left-1/2 flex -translate-x-1/2 flex-col items-center'>
+    <span aria-hidden='true' className='absolute bottom-full left-1/2 hidden -translate-x-1/2 flex-col items-center christmas:flex'>
       <span className='h-40 w-px bg-slate-400' />
       <span className='h-2 w-4 rounded-t-sm bg-amber-500' />
     </span>
@@ -24,7 +29,7 @@ const bulbs = [
 
 /** A full-width string of lights. It holds still, in keeping with the site. */
 export const StringLights = ({ className = '' }) => (
-  <svg className={`block h-11 w-full ${className}`} aria-hidden='true'>
+  <svg className={`hidden h-11 w-full christmas:block ${className}`} aria-hidden='true'>
     <defs>
       <pattern id='string-lights' width='240' height='44' patternUnits='userSpaceOnUse'>
         <path d='M0 4Q120 40 240 4' fill='none' stroke='#14532d' strokeWidth='2' />

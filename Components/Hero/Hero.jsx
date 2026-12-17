@@ -1,7 +1,6 @@
 import Link from 'next/link'
-import { LetterHat } from '@/Components/Holiday/HeaderArt'
+import { LetterHat, LetterPartyHat } from '@/Components/Holiday/HeaderArt'
 import { heroContent } from '@/data/home'
-import { holiday } from '@/data/holiday'
 
 const acronymInitialLengths = {
   Computational: 2,
@@ -31,7 +30,8 @@ const Hero = () => {
                 to the line below it. */}
             <h1 className='relative -ml-px text-display font-bold text-brand-dark'>
               {heroContent.title}
-              {holiday.enabled && <LetterHat />}
+              <LetterHat />
+              <LetterPartyHat />
             </h1>
             <p className='mt-3 text-lg leading-7 text-slate-600'>
               {heroContent.institutions}

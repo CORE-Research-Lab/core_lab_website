@@ -22,7 +22,7 @@ const flakes = Array.from({ length: FLAKE_COUNT }, (_, index) => {
 /** Slow snow behind the footer's text. The footer needs `relative`, and so does
     its content, to stay in front. With reduced motion the flakes hold still. */
 const FooterSnow = () => (
-  <div className='footer-snow pointer-events-none absolute inset-0 overflow-hidden' aria-hidden='true'>
+  <div className='footer-snow hidden christmas:block pointer-events-none absolute inset-0 overflow-hidden' aria-hidden='true'>
     {flakes.map(({ left, rest, size, opacity, drift, duration, delay }, index) => (
       <span
         key={index}

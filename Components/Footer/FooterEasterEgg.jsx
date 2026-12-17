@@ -5,6 +5,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import RubberDuck from '@/Components/UI/RubberDuck'
 import { siteBrand } from '@/data/navigation'
+import BallDrop from '@/Components/Holiday/BallDrop'
+import { getCurrentHoliday, getNewYear, prefersReducedMotion } from '@/lib/holiday.mjs'
 
 // Clicking the footer logo "builds" the lab: a terminal popup types out a
 // build log, and once the build succeeds rubber ducks fall down the screen.
@@ -13,15 +15,16 @@ const TYPE_SPEED_MS = 22
 const POPUP_LINGER_MS = 2500
 const DUCK_COUNT = 30
 
-const terminalLines = [
-  '$ make core',
-  'Compiling CORE Lab...',
-  '✓ Build succeeded!',
-  'Releasing the debugging ducks...',
-]
-const terminalText = terminalLines.join('\n')
-// The ducks fall once the success line has finished typing.
-const ducksAtLength = terminalLines.slice(0, 3).join('\n').length
+// The last line announces what falls, once the success line has been typed.
+const getTerminalLines = (season) =>
+  season === 'newYear'
+    ? ['$ make new-year', `Compiling ${getNewYear()}...`, '✓ Build succeeded!', 'Dropping the ball...']
+    : [
+        '$ make core',
+        'Compiling CORE Lab...',
+        '✓ Build succeeded!',
+        `Releasing the ${season === 'christmas' ? 'Christmas' : 'debugging'} ducks...`,
+      ]
 
 const consoleArt = String.raw`
   ____ ___  ____  _____
@@ -33,9 +36,6 @@ const consoleArt = String.raw`
 
 // Strict mode runs effects twice in development; greet only once.
 let hasGreetedConsole = false
-
-const prefersReducedMotion = () =>
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const randomBetween = (min, max) => min + Math.random() * (max - min)
 
@@ -55,6 +55,10 @@ const FooterEasterEgg = () => {
   const [typedLength, setTypedLength] = useState(0)
   const [isPopupOpen, setIsPopupOpen] = useState(false)
   const [ducks, setDucks] = useState([])
+  // Set on each click. Christmas puts the ducks in Santa hats; on New Year's
+  // Day they arrive by ball instead.
+  const [season, setSeason] = useState()
+  const [isBallDropping, setIsBallDropping] = useState(false)
   const batchCount = useRef(0)
   // Typing timers are cancelled on every click; duck cleanup timers are not,
   // so earlier batches still finish falling.
@@ -93,7 +97,16 @@ const FooterEasterEgg = () => {
     )
   }
 
+  const terminalLines = getTerminalLines(season)
+  const terminalText = terminalLines.join('\n')
+
   const handleLogoClick = () => {
+    const currentSeason = getCurrentHoliday()
+    const lines = getTerminalLines(currentSeason)
+    const textLength = lines.join('\n').length
+    const successLength = lines.slice(0, 3).join('\n').length
+    setSeason(currentSeason)
+
     typingTimers.current.forEach(clearTimeout)
     typingTimers.current = []
     const later = (callback, delay) => typingTimers.current.push(setTimeout(callback, delay))
@@ -102,17 +115,20 @@ const FooterEasterEgg = () => {
 
     // Reduced motion: print the whole build at once and skip the ducks.
     if (prefersReducedMotion()) {
-      setTypedLength(terminalText.length)
+      setTypedLength(textLength)
       later(() => setIsPopupOpen(false), POPUP_LINGER_MS + 1000)
       return
     }
 
     setTypedLength(0)
-    later(dropDucks, ducksAtLength * TYPE_SPEED_MS)
-    for (let index = 1; index <= terminalText.length; index += 1) {
+    later(
+      currentSeason === 'newYear' ? () => setIsBallDropping(true) : dropDucks,
+      successLength * TYPE_SPEED_MS,
+    )
+    for (let index = 1; index <= textLength; index += 1) {
       later(() => setTypedLength(index), index * TYPE_SPEED_MS)
     }
-    later(() => setIsPopupOpen(false), terminalText.length * TYPE_SPEED_MS + POPUP_LINGER_MS)
+    later(() => setIsPopupOpen(false), textLength * TYPE_SPEED_MS + POPUP_LINGER_MS)
   }
 
   const isComplete = typedLength === terminalText.length
@@ -156,6 +172,8 @@ const FooterEasterEgg = () => {
         {isPopupOpen && isComplete ? terminalLines.slice(1).join(' ') : ''}
       </p>
 
+      {isBallDropping && <BallDrop onDone={() => setIsBallDropping(false)} />}
+
       {ducks.length > 0 && (
         <div className='pointer-events-none fixed inset-0 z-50 overflow-hidden' aria-hidden='true'>
           {ducks.map((duck) => (
@@ -172,6 +190,7 @@ const FooterEasterEgg = () => {
             >
               <RubberDuck
                 size={duck.size}
+                hat={season === 'christmas' ? 'santa' : undefined}
                 style={duck.flip ? { transform: 'scaleX(-1)' } : undefined}
               />
             </span>

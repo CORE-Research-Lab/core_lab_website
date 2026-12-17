@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { memberGroups } from '@/data/members';
 import PageHeader from '@/Components/UI/PageHeader';
 import { MemberBauble, StringLights } from '@/Components/Holiday/TeamDecorations';
-import { holiday } from '@/data/holiday';
 import SectionNav from '@/Components/UI/SectionNav';
 import { SectionHeading, SubsectionHeading } from '@/Components/UI/SectionHeading';
 
@@ -41,9 +40,9 @@ const MemberCard = ({ person, compact = false, featured = false, index = 0 }) =>
       href={person.link}
       className={`group flex items-center rounded-xl border border-slate-200 bg-white hover:border-brand-muted hover:bg-slate-50 ${
         featured ? 'gap-6 p-5 sm:gap-8 sm:p-8' : 'gap-4 p-4 sm:gap-5 sm:p-5'
-      } ${holiday.enabled ? 'overflow-hidden' : ''}`}
+      } christmas:overflow-hidden`}
     >
-      {holiday.enabled ? <MemberBauble index={index}>{photo}</MemberBauble> : photo}
+      <MemberBauble index={index}>{photo}</MemberBauble>
       <div className='min-w-0'>
         <h3 className={`font-semibold text-brand-dark group-hover:underline ${
           featured ? 'text-xl sm:text-2xl' : compact ? 'text-sm' : 'text-base'
@@ -98,7 +97,7 @@ export default function TeamPage() {
         holidayArt='team'
         description='Directors, graduate and undergraduate students, frequent collaborators and alumni.'
       />
-      {holiday.enabled && <StringLights className='mb-8' />}
+      <StringLights className='mb-8' />
       <div className='page-shell grid items-start gap-x-12 pb-16 lg:grid-cols-[14rem_minmax(0,1fr)]'>
         <SectionNav sections={navSections} />
         <div className='min-w-0 space-y-12 pt-8 lg:pt-0'>
