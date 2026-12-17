@@ -91,6 +91,8 @@ At New Year:
 - **Every page** – a greeting strip, and fireworks once per page load that end by spelling out the year. Clicking the greeting sets them off again.
 - **Page titles** – each has a New Year drawing in place of its Christmas one.
 - **Homepage** – the title wears a party hat.
+- **Team page** – every photo wears a party hat.
+- **Lab Artwork** – an interactive card launches fireworks over Toronto, wherever the visitor clicks. Every fifth one is a duck.
 - **Footer** – confetti falls behind the text, in place of the snow. Clicking the logo drops the ball on a count of three, which lets out a burst of ducks in party hats with confetti from both sides.
 
 Visitors who prefer reduced motion never see the automatic flight or fireworks. Clicking the greeting shows them a still Santa, or the year, instead.

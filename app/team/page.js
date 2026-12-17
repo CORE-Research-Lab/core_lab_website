@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { memberGroups } from '@/data/members';
 import PageHeader from '@/Components/UI/PageHeader';
-import { MemberBauble, StringLights } from '@/Components/Holiday/TeamDecorations';
+import { FestivePhoto, StringLights } from '@/Components/Holiday/TeamDecorations';
 import SectionNav from '@/Components/UI/SectionNav';
 import { SectionHeading, SubsectionHeading } from '@/Components/UI/SectionHeading';
 
@@ -42,7 +42,7 @@ const MemberCard = ({ person, compact = false, featured = false, index = 0 }) =>
         featured ? 'gap-6 p-5 sm:gap-8 sm:p-8' : 'gap-4 p-4 sm:gap-5 sm:p-5'
       } christmas:overflow-hidden`}
     >
-      <MemberBauble index={index}>{photo}</MemberBauble>
+      <FestivePhoto index={index}>{photo}</FestivePhoto>
       <div className='min-w-0'>
         <h3 className={`font-semibold text-brand-dark group-hover:underline ${
           featured ? 'text-xl sm:text-2xl' : compact ? 'text-sm' : 'text-base'

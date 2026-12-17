@@ -3,6 +3,7 @@ import { FaEnvelope } from 'react-icons/fa';
 import { artworkSection } from '@/data/home';
 import { contactEmails } from '@/data/navigation';
 import { GiftRibbon } from '@/Components/Holiday/ArtworkDecorations';
+import FireworkSky from '@/Components/Holiday/FireworkSky';
 import NameCardMaker from '@/Components/Holiday/NameCardMaker';
 import SnowflakeCutter from '@/Components/Holiday/SnowflakeCutter';
 import StickyNoteWindow from '@/Components/Holiday/StickyNoteWindow';
@@ -78,6 +79,7 @@ export default function ArtworkPage() {
       />
       {/* Two arrangements, of which only one is ever displayed. */}
       <div className='page-shell grid grid-cols-auto gap-6 pb-16 christmas:hidden'>
+        <div className='hidden new-year:grid' data-nosnippet><FireworkSky /></div>
         {artworkSection.items.map((artwork) => <ArtworkCard key={artwork.id} artwork={artwork} />)}
         <SubmissionCard />
       </div>

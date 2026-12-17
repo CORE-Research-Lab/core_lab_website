@@ -6,11 +6,39 @@ const baubleRings = [
   'christmas:ring-brand',
 ]
 
-/** Hangs a round team photo from the top of its card like a tree ornament.
-    The thread overshoots on purpose: the card clips it at its own edge. */
-export const MemberBauble = ({ index, children }) => (
+const partyHats = [
+  { cone: '#7c3aed', stripe: '#fde047', pom: '#ec4899' },
+  { cone: '#dc2626', stripe: '#ffffff', pom: '#facc15' },
+  { cone: '#0b3a72', stripe: '#7dd3fc', pom: '#f97316' },
+  { cone: '#15803d', stripe: '#fde047', pom: '#dc2626' },
+  { cone: '#db2777', stripe: '#ffffff', pom: '#2563eb' },
+]
+
+// Sized in percent of the photo, so it suits every card. It perches on the rim
+// rather than on the head, whose place differs from photo to photo.
+const PartyHat = ({ index }) => {
+  const { cone, stripe, pom } = partyHats[index % partyHats.length]
+
+  return (
+    <svg
+      viewBox='0 0 40 48'
+      className='absolute -top-[27%] left-[56%] hidden w-[38%] rotate-[24deg] new-year:block'
+      aria-hidden='true'
+    >
+      <path d='M5 43 20 8l15 35q-15 6-30 0z' fill={cone} />
+      <path d='m14.500 23 9-5.500M9.500 35 28 24M19 45.500 32.500 36' stroke={stripe} strokeWidth='3.500' />
+      <circle cx='20' cy='7' r='5.500' fill={pom} />
+    </svg>
+  )
+}
+
+/** Dresses a round team photo for the season. At Christmas it hangs from the
+    top of its card like a tree ornament; the thread overshoots on purpose, as
+    the card clips it at its own edge. At New Year it wears a party hat. */
+export const FestivePhoto = ({ index, children }) => (
   <span className={`relative shrink-0 rounded-full christmas:ring-4 ${baubleRings[index % baubleRings.length]}`}>
     {children}
+    <PartyHat index={index} />
     <span aria-hidden='true' className='absolute bottom-full left-1/2 hidden -translate-x-1/2 flex-col items-center christmas:flex'>
       <span className='h-40 w-px bg-slate-400' />
       <span className='h-2 w-4 rounded-t-sm bg-amber-500' />
