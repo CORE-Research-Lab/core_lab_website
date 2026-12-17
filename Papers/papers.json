@@ -997,6 +997,30 @@
             "journal": "TSpace, University of Toronto"
         },
         {
+            "paperId": "66e03cb392dcddfe0df8d4eb422ca91519569816",
+            "year": "2026",
+            "title": "Small Language Models for Education: Opportunities, Challenges, and a Shared Research Agenda",
+            "author": [
+                "Yu-Mou Wei",
+                "Steven Moore",
+                "Paulo F. Carvalho",
+                "John C. Stamper",
+                "Christopher Brooks",
+                "Michael Liut"
+            ],
+            "ENTRYTYPE": "article",
+            "ID": "10.1007/978-3-032-29794-5_17",
+            "doi": "10.1007/978-3-032-29794-5_17",
+            "url": "https://doi.org/10.1007/978-3-032-29794-5_17",
+            "semanticScholarUrl": "https://www.semanticscholar.org/paper/66e03cb392dcddfe0df8d4eb422ca91519569816",
+            "bibtex": "@Article{Wei2026SmallLM,\n author = {Yu-Mou Wei and Steven Moore and Paulo F. Carvalho and John C. Stamper and Christopher Brooks and Michael Liut},\n booktitle = {AIED Companion},\n pages = {97-101},\n title = {Small Language Models for Education: Opportunities, Challenges, and a Shared Research Agenda},\n year = {2026}\n}",
+            "publicationTypes": [
+                "JournalArticle"
+            ],
+            "booktitle": "AIED Companion",
+            "pages": "97-101"
+        },
+        {
             "paperId": "64df6bb488b388687c1dd5b6850206db8070cc16",
             "year": "2026",
             "title": "Transforming Hospitals with Artificial Intelligence: Applications in Clinical Education and Patient Care",
@@ -3862,6 +3886,29 @@
                 "Review"
             ],
             "journal": "Proceedings of the 53rd ACM Technical Symposium on Computer Science Education - Volume 1"
+        },
+        {
+            "paperId": "c001c3efadc2c283146718e32105f176c6472d9a",
+            "year": "2022",
+            "title": "Perceptions of Computing Students on Academic Dishonesty",
+            "author": [
+                "Justice Banson",
+                "Indie Cowan",
+                "Caroline D. Hardin",
+                "Michael Liut",
+                "Simon",
+                "Paul Vrbik"
+            ],
+            "ENTRYTYPE": "article",
+            "ID": "c001c3efadc2c283146718e32105f176c6472d9a",
+            "url": "https://www.semanticscholar.org/paper/c001c3efadc2c283146718e32105f176c6472d9a",
+            "semanticScholarUrl": "https://www.semanticscholar.org/paper/c001c3efadc2c283146718e32105f176c6472d9a",
+            "openAccessPdfUrl": "https://utoronto.scholaris.ca/bitstreams/9ea142b1-aa2b-4fd6-a831-529987b1ae0b/download",
+            "bibtex": "@Conference{Banson2022PerceptionsOC,\n author = {Justice Banson and Indie Cowan and Caroline D. Hardin and Michael Liut and Simon and Paul Vrbik},\n booktitle = {TSpace (University of Toronto)},\n journal = {TSpace (University of Toronto)},\n title = {Perceptions of Computing Students on Academic Dishonesty},\n year = {2022}\n}",
+            "publicationTypes": [
+                "Conference"
+            ],
+            "journal": "TSpace (University of Toronto)"
         }
     ],
     "2021": [
