@@ -71,6 +71,7 @@ import xiaojunLingPhoto from './assets/xiaojun_ling_pfp.png'
 import mattWittmannPhoto from './assets/matt_wittmann_pfp.jpg'
 import barthelemyMatakonPhoto from './assets/barthelemy_matakon_pfp.jpg'
 import afekAmiriPhoto from './assets/afek_amiri_pfp.jpg'
+import carolinePechenikPhoto from './assets/caroline_pechenik_pfp.jpg'
 
 export const normalizeMemberName = (name) => String(name || '').trim().toLowerCase()
 
@@ -497,7 +498,10 @@ export const currentUndergraduateStudents = [
     'Caroline Pechenik',
     'caroline_pechenik',
     'Undergraduate Student',
-    'University of Toronto Mississauga'
+    'University of Toronto Mississauga',
+    {
+      image: carolinePechenikPhoto,
+    }
   ),
   basicProfile(
     'Emmanuel Deza',
@@ -643,23 +647,38 @@ export const softwareDevelopers = [
   basicProfile(
     'Marko Choi',
     'marko_choi',
-    'Software Developer',
+    'Senior Software Developer',
     'CORE Lab',
     {
       image: markoChoiPhoto,
-      bio: 'Marko is a software developer with the CORE Lab and a University of Toronto computer science alumnus. He contributed to QuickTA, an LLM-powered tutoring system for computer science courses, and has a professional background in full-stack development.',
+      bio: 'Marko is a senior software developer with the CORE Lab and a University of Toronto computer science alumnus. He contributed to QuickTA, an LLM-powered tutoring system for computer science courses, and has a professional background in full-stack development.',
       linkedin: 'https://hk.linkedin.com/in/markochoi',
     }
   ),
   basicProfile(
     'Rhett Amin',
     'rhett_amin',
-    'Software Developer',
+    'Senior Software Developer',
     'CORE Lab',
     {
       image: rhettAminPhoto,
-      bio: 'Rhett is a software developer with the CORE Lab and a technical product leader with experience in backend APIs, cloud infrastructure, and full-stack development. He studied computer science at McMaster University, where he led student technology initiatives and contributed to computing education research.',
+      bio: 'Rhett is a senior software developer with the CORE Lab and a technical product leader with experience in backend APIs, cloud infrastructure, and full-stack development. He studied computer science at McMaster University, where he led student technology initiatives and contributed to computing education research.',
       linkedin: 'https://ca.linkedin.com/in/rhettamin',
+    }
+  ),
+]
+
+export const formerVolunteers = [
+  basicProfile(
+    'Yuvaansh Kapila',
+    'yuvaansh_kapila',
+    'Former Student Developer',
+    'CORE Lab',
+    {
+      image: yuvaanshKapilaPhoto,
+      bio: 'Yuvaansh is a high-school student developer and volunteer with the CORE Lab. His interests include web technologies, artificial intelligence, accessibility, and conversational tools that make digital experiences more accessible.',
+      website: 'https://yuvaanshkapila.xyz/',
+      linkedin: 'https://ca.linkedin.com/in/yuvaansh-kapila-3b4bab364',
     }
   ),
 ]
@@ -675,18 +694,6 @@ export const formerSoftwareDevelopers = [
       aliases: ['Joshua Barkovic'],
       bio: 'Josh is a former CORE Lab software developer and a McMaster University software engineering alumnus. His graduate research focused on fault-aware sensor fusion and autonomous-vehicle safety, complementing his experience building production software systems.',
       linkedin: 'https://ca.linkedin.com/in/jbarkovic',
-    }
-  ),
-  basicProfile(
-    'Yuvaansh Kapila',
-    'yuvaansh_kapila',
-    'Former Student Developer',
-    'CORE Lab',
-    {
-      image: yuvaanshKapilaPhoto,
-      bio: 'Yuvaansh is a high-school student developer and volunteer with the CORE Lab. His interests include web technologies, artificial intelligence, accessibility, and conversational tools that make digital experiences more accessible.',
-      website: 'https://yuvaanshkapila.xyz/',
-      linkedin: 'https://ca.linkedin.com/in/yuvaansh-kapila-3b4bab364',
     }
   ),
   basicProfile(
@@ -1172,6 +1179,11 @@ export const memberGroups = [
         id: 'former-undergraduate-students',
         title: 'Undergraduate Alumni',
         people: withMemberLinks(formerUndergraduateStudents),
+      },
+      {
+        id: 'former-volunteers',
+        title: 'Volunteer Alumni',
+        people: withMemberLinks(formerVolunteers),
       },
       {
         id: 'former-staff',
