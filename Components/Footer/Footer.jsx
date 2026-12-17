@@ -2,14 +2,8 @@ import Link from 'next/link'
 import { FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa'
 import FooterSnow from '@/Components/Holiday/FooterSnow'
 import { holiday } from '@/data/holiday'
-import { navigationItems } from '@/data/navigation'
+import { contactEmails, navigationItems } from '@/data/navigation'
 import FooterEasterEgg from './FooterEasterEgg'
-
-const contactEmails = [
-  'corelab.utm@utoronto.ca',
-  'michael.liut@utoronto.ca',
-  'zavaleta@mcmaster.ca',
-]
 
 const mapLinks = [
   { label: 'UTM maps and directions', href: 'https://www.utm.utoronto.ca/visitors/maps-and-directions' },

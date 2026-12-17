@@ -130,33 +130,61 @@ export const photoAlbumContent = {
 export const artworkSection = {
   title: 'Lab Artwork',
   description: 'A new, growing archive of artwork, office decorations, and visual notes made by lab members. This page is a work in progress, and more pieces will be added over time.',
+  // The last tile on the page. Its button opens an email to `contactEmails`.
+  submission: {
+    title: 'Looking to add your artwork? Email us!',
+    action: 'Email your artwork',
+    emailSubject: 'Lab Artwork Submission for the CORE Lab Website',
+    emailBody: `Hi CORE Lab,
+
+I would like to submit a piece for the Lab Artwork page.
+
+1. My artwork (please attach a photo or image file to this email):
+
+
+2. A description of the item/art:
+
+
+3. Why I think it fits here:
+
+
+Name to credit as the artist:
+
+Thank you!`,
+  },
   items: [
     {
+      id: 'michael-name-card',
       artist: 'Jess',
       description: 'A decorated name card for Michael, made after an introduction to research that turned into an ongoing collaboration.',
       image: michaelNameCard,
     },
     {
+      id: 'andrew-name-card',
       artist: 'Jess',
       description: 'A decorated name card for Andrew, part of a growing collection of office-door artwork.',
       image: andrewNameCard,
     },
     {
+      id: 'lisa-name-card',
       artist: 'Jess',
       description: "A decorated name card for Lisa, continuing the lab's informal office-art tradition.",
       image: lisaNameCard,
     },
     {
+      id: 'whiteboard',
       artist: 'Jess',
       description: 'A long-running whiteboard piece built up across office hours, with room for new additions over time.',
       image: whiteboardArtwork,
     },
     {
+      id: 'pokemon-door',
       artist: 'Jess',
       description: "End-of-year decorations from Andrew's office, including a few carefully guarded Pokemon cards.",
       image: doorArtwork,
     },
     {
+      id: 'tetris-window',
       artist: 'Jess',
       description: 'A Tetris-inspired window installation chosen for its color, simplicity, and easy reconfiguration.',
       image: windowArtwork,

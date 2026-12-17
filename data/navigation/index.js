@@ -13,3 +13,11 @@ export const navigationItems = [
   { href: '/artwork', label: 'Lab Artwork' },
   { href: '#contactus', label: 'Contact' },
 ]
+
+// The lab, then its directors. Listed in the footer, and where artwork
+// submissions go.
+export const contactEmails = [
+  'corelab.utm@utoronto.ca',
+  'michael.liut@utoronto.ca',
+  'zavaleta@mcmaster.ca',
+]

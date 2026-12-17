@@ -24,6 +24,7 @@ const startingWindow = [
   '.GBGGGGGGPG.',
   '.....OO.....',
 ]
+const startingPanes = startingWindow.join('').split('')
 const COLUMNS = startingWindow[0].length
 const ROWS = startingWindow.length
 
@@ -37,7 +38,7 @@ const arrowSteps = {
 /** Pixel art in sticky notes, after the lab's Tetris window. The grid is one
     tab stop; arrow keys move between panes. */
 const StickyNoteWindow = () => {
-  const [panes, setPanes] = useState(() => startingWindow.join('').split(''))
+  const [panes, setPanes] = useState(startingPanes)
   const [note, setNote] = useState('R')
   const [focused, setFocused] = useState(0)
   const grid = useRef(null)
@@ -105,7 +106,7 @@ const StickyNoteWindow = () => {
           />
         ))}
       </div>
-      <CardButton onClick={() => setPanes(Array(ROWS * COLUMNS).fill(EMPTY))}>Clear</CardButton>
+      <CardButton onClick={() => setPanes(startingPanes)}>Reset</CardButton>
     </HandsOnCard>
   )
 }
