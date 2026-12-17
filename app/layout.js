@@ -2,6 +2,8 @@ import { Geist } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/Components/Navbar/Navbar";
 import Footer from "@/Components/Footer/Footer";
+import HolidayGreeting from "@/Components/Holiday/HolidayGreeting";
+import { holiday } from "@/data/holiday";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -45,6 +47,7 @@ export default function RootLayout({ children }) {
         >
           Skip to content
         </a>
+        {holiday.enabled && <HolidayGreeting />}
         <Navbar />
         {/* grow keeps the footer at the bottom on short pages such as 404 */}
         <main id="main" className="grow">{children}</main>

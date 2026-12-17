@@ -20,6 +20,7 @@ export default function Publications() {
     <>
       <PageHeader
         title='Publications'
+        holidayArt='publications'
         description='Everything the lab has published or presented, from full papers to conference posters.'
       />
       <div className='page-shell grid items-start gap-x-12 pb-16 lg:grid-cols-[14rem_minmax(0,1fr)]'>

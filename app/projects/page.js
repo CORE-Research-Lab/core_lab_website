@@ -14,7 +14,7 @@ export default function ProjectsPage() {
     <>
       {/* The preamble sits in the header, so it is spaced from the title
           the way every other page's intro is. */}
-      <PageHeader title={projectsSection.title}>
+      <PageHeader title={projectsSection.title} holidayArt='projects'>
         {/* Two full paragraphs, so a reading line height rather than the
             looser one a one-line page description gets. Full width, so the
             text keeps the same right margin as the table below. */}

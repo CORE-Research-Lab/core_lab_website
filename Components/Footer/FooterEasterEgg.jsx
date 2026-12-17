@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import RubberDuck from '@/Components/UI/RubberDuck'
 import { siteBrand } from '@/data/navigation'
 
 // Clicking the footer logo "builds" the lab: a terminal popup types out a
@@ -49,21 +50,6 @@ const makeDucks = (batchId) =>
     spin: randomBetween(-200, 200),
     flip: Math.random() < 0.5,
   }))
-
-const RubberDuck = ({ size, flip }) => (
-  <svg
-    viewBox='0 0 64 56'
-    width={size}
-    height={size * 0.875}
-    style={flip ? { transform: 'scaleX(-1)' } : undefined}
-    aria-hidden='true'
-  >
-    <path d='M8 30c0-5 4-8 10-8h16c4-9 10-14 18-12 7 2 10 9 7 15-2 4-5 6-8 7 4 3 6 7 5 11-1 8-10 12-24 12H22C13 55 8 48 8 40z' fill='#facc15' />
-    <path d='M18 36c6 4 14 4 20-1' fill='none' stroke='#eab308' strokeWidth='3' strokeLinecap='round' />
-    <path d='M58 20c4 0 6 2 6 4s-3 3-7 3' fill='#f97316' />
-    <circle cx='49' cy='17' r='2.6' fill='#0f172a' />
-  </svg>
-)
 
 const FooterEasterEgg = () => {
   const [typedLength, setTypedLength] = useState(0)
@@ -184,7 +170,10 @@ const FooterEasterEgg = () => {
                 '--duck-spin': `${duck.spin}deg`,
               }}
             >
-              <RubberDuck size={duck.size} flip={duck.flip} />
+              <RubberDuck
+                size={duck.size}
+                style={duck.flip ? { transform: 'scaleX(-1)' } : undefined}
+              />
             </span>
           ))}
         </div>
