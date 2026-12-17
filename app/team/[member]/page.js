@@ -4,6 +4,7 @@ import {
   membersBySlug,
   normalizeMemberName,
 } from '@/data/members'
+import { getMemberProjects } from '@/data/projects'
 import { publicationsByYear, posterPublications } from '@/data/publications'
 import {
   flattenPublications,
@@ -14,6 +15,7 @@ import {
 import { Fragment } from 'react'
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
+import Link from 'next/link'
 import { FaEnvelope, FaGlobe, FaLinkedin } from 'react-icons/fa'
 import { FaGoogleScholar } from 'react-icons/fa6'
 import PublicationList from '@/Components/Publications/PublicationList'
@@ -103,6 +105,7 @@ export default async function MemberPage({ params }) {
     notFound()
   }
 
+  const projects = getMemberProjects(person.slug)
   const isMainMember = Boolean(person.publicationSource)
   const highlightAuthors = getMemberAuthorNames(person)
   const normalizedAuthorNames = new Set(highlightAuthors.map(normalizeMemberName))
@@ -113,14 +116,22 @@ export default async function MemberPage({ params }) {
     getPublicationAuthors(publication)
       .some(author => mainMemberAuthorNames.has(normalizeMemberName(author)))
 
-  const filteredPapersByYear = groupPublicationsByYear(
-    allPapers.filter(publication =>
-      matchesMember(publication) && (isMainMember || hasMainMemberCoauthor(publication))
-    )
+  const papers = allPapers.filter(publication =>
+    matchesMember(publication) && (isMainMember || hasMainMemberCoauthor(publication))
   )
-  const filteredPostersByYear = groupPublicationsByYear(
-    posterPublications.filter(matchesMember)
-  )
+  const posters = posterPublications.filter(matchesMember)
+  const filteredPapersByYear = groupPublicationsByYear(papers)
+  const filteredPostersByYear = groupPublicationsByYear(posters)
+
+  // Projects past one full row (three cards) push the papers well down the
+  // page, so those profiles get links to jump straight to each section.
+  const jumpLinks = projects.length > 3
+    ? [
+        { id: 'projects', label: 'Projects', count: projects.length },
+        { id: 'papers', label: 'Papers', count: papers.length },
+        { id: 'posters', label: 'Posters', count: posters.length },
+      ].filter(section => section.count > 0)
+    : []
 
   const bioParagraphs = person.bio ? person.bio.split(/\n{2,}/) : []
   // A bio of several paragraphs pushes the links below the fold, so they move
@@ -155,6 +166,22 @@ export default async function MemberPage({ params }) {
             <p className='text-slate-600'>{person.currentPosition}</p>
           )}
         </div>
+        {jumpLinks.length > 1 && (
+          <nav aria-label='On this page' className='mt-4'>
+            <ul className='flex flex-wrap gap-2'>
+              {jumpLinks.map(({ id, label, count }) => (
+                <li key={id}>
+                  <a
+                    href={`#${id}`}
+                    className='block whitespace-nowrap rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-600 hover:border-brand-muted hover:text-brand'
+                  >
+                    {label} ({count})
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
       </PageHeader>
 
       <div className='page-shell pb-16'>
@@ -186,6 +213,27 @@ export default async function MemberPage({ params }) {
             {!linksBesidePhoto && contactLinks}
           </div>
         </div>
+
+        {projects.length > 0 && (
+          <section className='mt-14'>
+            <SectionHeading id='projects'>Projects</SectionHeading>
+            <ul className='mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
+              {projects.map((project) => (
+                <li key={project.slug}>
+                  <Link
+                    href={project.link}
+                    className='group block h-full rounded-xl border border-slate-200 bg-white p-4 hover:border-brand-muted hover:bg-slate-50'
+                  >
+                    <h3 className='text-base font-semibold text-brand-dark group-hover:underline'>
+                      {project.name}
+                    </h3>
+                    <p className='mt-1 text-sm leading-6 text-slate-600'>{project.tagline}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section className='mt-14'>
           <SectionHeading id='papers'>

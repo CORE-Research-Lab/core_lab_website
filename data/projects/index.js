@@ -638,3 +638,9 @@ export const projects = projectEntries.map(project => ({
 export const projectsBySlug = Object.fromEntries(
   projects.map(project => [project.slug, project])
 )
+
+/** The projects a team member is listed on, in project order; empty if none. */
+export const getMemberProjects = (memberSlug) =>
+  projects.filter(({ people }) =>
+    [...people.core, ...people.collaborators].some(person => person.slug === memberSlug)
+  )
