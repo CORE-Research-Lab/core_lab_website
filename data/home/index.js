@@ -25,9 +25,12 @@ export const heroContent = {
 
 export const aboutContent = {
   title: 'About the lab',
+  // Plain text, except that `[label](/path)` becomes a link to a site page.
   paragraphs: [
-    'Our research spans computing education, assessment design, educational data mining, student experience, and human-centered AI tools for learning and research.',
-    'The lab brings together faculty, graduate students, and undergraduate researchers from the University of Toronto, McMaster University, and partner institutions.',
+    'We design intelligent systems that help people learn, and we study what happens when they use them. Our work brings together computing education, human-computer interaction, and applied AI. We build AI tutors, adaptive learning tools, and automated feedback with students and instructors, then test them in real courses, often through randomized field experiments.',
+    'We also study the student experience: who feels they belong in computing, where learners get stuck, and how teaching and assessment can be more effective, accessible, and inclusive. The same human-centered approach extends to the tools we build for research and writing.',
+    'The lab brings together faculty, graduate students, and undergraduate researchers from the University of Toronto, McMaster University, and partner institutions/organizations.',
+    'This is only a snapshot of what we do. Our work reaches into data systems, security, medicine, and much more, as our [projects](/projects) and [publications](/publications) show.',
   ],
   focusAreas: [
     'Adaptive Systems',
@@ -36,6 +39,7 @@ export const aboutContent = {
     'Educational Technology',
     'Human-Centered AI',
     'Human-Computer Interaction',
+    'Intelligent Systems',
     'Learning Science & Analytics',
     'Machine Learning',
     'Student Experience',
