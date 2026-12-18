@@ -41,7 +41,7 @@ const InstitutionalSupport = () => (
       <SectionHeading id='affiliations'>
         {institutionalSupportContent.title}
       </SectionHeading>
-      <p className='mt-5 max-w-4xl text-lg leading-8 text-slate-700'>
+      <p className='mt-5 text-lg leading-8 text-slate-700'>
         {institutionalSupportContent.description}
       </p>
 
