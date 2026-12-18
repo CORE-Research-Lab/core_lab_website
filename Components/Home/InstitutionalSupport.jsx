@@ -50,7 +50,7 @@ const InstitutionalSupport = () => (
           <h3 id='institutional-affiliations' className='text-subsection font-semibold text-brand-dark'>
             Affiliations
           </h3>
-          <ul className='mt-5 grid gap-4 sm:grid-cols-2'>
+          <ul className='mt-5 grid gap-4'>
             {institutionalSupportContent.affiliations.map((affiliation) => (
               <OrganizationCard key={affiliation.name} organization={affiliation} />
             ))}
@@ -73,12 +73,12 @@ const InstitutionalSupport = () => (
       </div>
 
       <section
-        // The button follows the text rather than sitting at the card's far
-        // edge, where a wide screen left a gap the width of a column.
+        // On wide screens the text fills the row up to the button, so the
+        // button sits at the card's edge without a gap on either side.
         className='mt-6 flex flex-col gap-5 rounded-2xl border border-brand/15 bg-white p-5 shadow-sm sm:p-6 lg:flex-row lg:items-center lg:gap-10'
         aria-labelledby='support-our-research'
       >
-        <div className='max-w-3xl'>
+        <div className='lg:flex-1'>
           <h3 id='support-our-research' className='text-subsection font-semibold text-brand-dark'>
             {supportCallout.title}
           </h3>

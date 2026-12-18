@@ -115,11 +115,11 @@ export const institutionalSupportContent = {
 // Closes the affiliations section, for prospective donors and funders.
 export const supportCallout = {
   title: 'Support our research',
-  text: 'Interested in funding or donating to our research? Gifts and sponsorships help us train student researchers, run studies in real classrooms, and build tools that instructors everywhere can use. Reach out to Michael or Angela to talk about how you can help.',
+  text: 'Your support helps us train student researchers, run studies in real classrooms, and build tools that instructors everywhere can use. Whether you would like to make a gift, sponsor a project, or fund new research, our co-directors, Michael and Angela, would love to hear from you.',
   // One email to both directors, with the subject filled in.
   contacts: [
     {
-      label: 'Contact us',
+      label: 'Email the directors',
       href: 'mailto:michael.liut@utoronto.ca,zavaleta@mcmaster.ca?subject=Supporting%20CORE%20Lab%20research',
     },
   ],
