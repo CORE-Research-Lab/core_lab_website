@@ -1,4 +1,5 @@
 import { Geist } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Navbar from "@/Components/Navbar/Navbar";
 import Footer from "@/Components/Footer/Footer";
@@ -58,6 +59,7 @@ export default function RootLayout({ children }) {
         {/* grow keeps the footer at the bottom on short pages such as 404 */}
         <main id="main" className="grow">{children}</main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );
