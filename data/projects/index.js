@@ -41,37 +41,43 @@ export const projectStatusLabels = {
 /**
  * The sections of the projects page's theme view, in page order. Every project
  * and every smaller tool names one of these keys as its `theme`; an unknown
- * key fails the build.
+ * key fails the build. `shortTitle` labels the theme's chip on small screens.
  */
 const themeEntries = [
   {
     key: 'tutoring',
     title: 'Tutoring and Practice',
+    shortTitle: 'Tutoring',
     description: 'Tools that coach students and adapt practice to what each one needs.',
   },
   {
     key: 'feedback',
     title: 'Feedback and Grading',
+    shortTitle: 'Feedback',
     description: 'Faster, more specific feedback on queries, diagrams, and writing.',
   },
   {
     key: 'explaining',
     title: 'Explaining and Visualizing',
+    shortTitle: 'Explaining',
     description: 'Helping students see how code runs and put their understanding into words.',
   },
   {
     key: 'conversations',
     title: 'Practice Conversations',
+    shortTitle: 'Conversations',
     description: 'Simulated patients and clients for rehearsing professional interviews.',
   },
   {
     key: 'safety',
     title: 'AI Safety and Security',
+    shortTitle: 'Safety',
     description: 'Building secure software, and keeping people in control of AI.',
   },
   {
     key: 'research',
     title: 'Tools for Researchers',
+    shortTitle: 'Research',
     description: 'Support for reading, writing, analysis, and running experiments.',
   },
 ]

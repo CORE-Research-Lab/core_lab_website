@@ -1,6 +1,17 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+
+// One scrolling row, for pages with too many sections to show at once. The mask
+// fades chips at either edge to show that the row scrolls; it is no wider than
+// the row's padding, so the first and last stay clear.
+const chipRowClass =
+  'flex h-section-nav items-center gap-2 overflow-x-auto px-5 [scrollbar-width:none] sm:px-8 [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(to_right,transparent,black_1.25rem,black_calc(100%-1.25rem),transparent)]'
+
+// Every chip on screen: rows of three on phones, a single row from `sm`. Two
+// rows are 6rem tall, which the page's section offsets have to match.
+const chipGridClass =
+  'grid h-24 grid-cols-[auto_auto_auto] content-center gap-x-1.5 gap-y-2 px-5 text-center sm:flex sm:h-section-nav sm:items-center sm:gap-2 sm:px-8'
 
 /**
  * In-page navigation for the long Team and Publications pages.
@@ -9,16 +20,20 @@ import { useEffect, useMemo, useState } from 'react'
  * rail was `lg:block` only, so small screens had no section nav at all. From
  * `lg` up it becomes the sticky left rail.
  *
- * `sections` is a plain `[{ id, label, children? }]` list so pages can hand a
- * small serializable model to the client instead of their full content data.
+ * `sections` is a plain `[{ id, label, shortLabel?, children? }]` list so pages
+ * can hand a small serializable model to the client instead of their full
+ * content data. The chips use `shortLabel` where there is one, so more of them
+ * fit on a phone. `showAllChips` lays out up to six short chips with nothing to
+ * scroll sideways.
  */
-const SectionNav = ({ sections }) => {
+const SectionNav = ({ sections, showAllChips = false }) => {
   const ids = useMemo(
     () => sections.flatMap((section) => [section.id, ...(section.children?.map((child) => child.id) ?? [])]),
     [sections]
   )
 
   const [activeId, setActiveId] = useState(ids[0])
+  const chipRowRef = useRef(null)
 
   useEffect(() => {
     const targets = ids
@@ -53,6 +68,18 @@ const SectionNav = ({ sections }) => {
     }
   }, [ids])
 
+  // Keep the active chip in view as the page scrolls. This moves only the row
+  // itself; `scrollIntoView` could interrupt the page's own scrolling.
+  useEffect(() => {
+    const row = chipRowRef.current
+    const chip = row?.querySelector('[aria-current]')
+    if (!chip) return
+
+    const rowBox = row.getBoundingClientRect()
+    const chipBox = chip.getBoundingClientRect()
+    row.scrollLeft += chipBox.left + chipBox.width / 2 - (rowBox.left + rowBox.width / 2)
+  }, [activeId])
+
   // The rail marks the active entry with a left border, so every entry carries
   // one (transparent when inactive) to keep the text from shifting sideways.
   const railLinkClass = (id, isChild) =>
@@ -66,7 +93,8 @@ const SectionNav = ({ sections }) => {
 
   const chipClass = (id) =>
     [
-      'whitespace-nowrap rounded-full border px-3 py-1.5 text-sm font-medium',
+      'block whitespace-nowrap rounded-full border py-1.5 font-medium',
+      showAllChips ? 'px-2 text-xs/5 min-[360px]:text-sm sm:px-3' : 'px-3 text-sm',
       activeId === id
         ? 'border-brand bg-brand text-white'
         : 'border-slate-200 bg-white text-slate-600 hover:border-brand-muted hover:text-brand',
@@ -88,7 +116,10 @@ const SectionNav = ({ sections }) => {
       {/* Compact chip row for phones and tablets. The negative margins let it
           bleed to the screen edges while the page keeps its gutters. */}
       <div className='-mx-5 border-b border-slate-200 bg-white/90 backdrop-blur sm:-mx-8 lg:hidden'>
-        <ul className='flex h-section-nav items-center gap-2 overflow-x-auto px-5 [scrollbar-width:none] sm:px-8 [&::-webkit-scrollbar]:hidden'>
+        <ul
+          ref={chipRowRef}
+          className={showAllChips ? chipGridClass : chipRowClass}
+        >
           {flatSections.map((section) => (
             <li key={section.id}>
               <a
@@ -96,7 +127,7 @@ const SectionNav = ({ sections }) => {
                 aria-current={activeId === section.id ? 'true' : undefined}
                 className={chipClass(section.id)}
               >
-                {section.label}
+                {section.shortLabel || section.label}
               </a>
             </li>
           ))}

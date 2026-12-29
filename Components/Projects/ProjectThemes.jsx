@@ -54,17 +54,22 @@ const ThemeProject = ({ project }) => {
  * to the same theme linked below it.
  */
 const ProjectThemes = () => (
-  <div className='grid items-start gap-x-12 gap-y-6 lg:grid-cols-[14rem_minmax(0,1fr)]'>
-    <SectionNav sections={projectThemes.map(({ key, title }) => ({ id: key, label: title }))} />
+  // Below `lg` the chip row brings its own padding, so it sits closer to the
+  // view switch above it.
+  <div className='-mt-5 grid items-start gap-x-12 gap-y-6 lg:mt-0 lg:grid-cols-[14rem_minmax(0,1fr)]'>
+    <SectionNav
+      showAllChips
+      sections={projectThemes.map(({ key, title, shortTitle }) => ({ id: key, label: title, shortLabel: shortTitle }))}
+    />
 
     <div className='min-w-0 space-y-12'>
       {projectThemes.map(theme => (
         // The section is the link target, not its heading, so the offset can
-        // also clear the sticky chip row shown below `lg`.
+        // also clear the sticky chips shown below `lg`.
         <section
           key={theme.key}
           id={theme.key}
-          className='scroll-mt-[calc(var(--spacing-header)+var(--spacing-section-nav)+1rem)] lg:scroll-mt-[calc(var(--spacing-header)+1.5rem)]'
+          className='scroll-mt-[calc(var(--spacing-header)+7rem)] sm:scroll-mt-[calc(var(--spacing-header)+var(--spacing-section-nav)+1rem)] lg:scroll-mt-[calc(var(--spacing-header)+1.5rem)]'
         >
           <SectionHeading bordered={false}>{theme.title}</SectionHeading>
           <p className='mt-1 text-base leading-7 text-slate-600'>{theme.description}</p>
