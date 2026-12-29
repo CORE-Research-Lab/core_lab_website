@@ -73,6 +73,7 @@ import barthelemyMatakonPhoto from './assets/barthelemy_matakon_pfp.jpg'
 import afekAmiriPhoto from './assets/afek_amiri_pfp.jpg'
 import carolinePechenikPhoto from './assets/caroline_pechenik_pfp.jpg'
 import aayushPatelPhoto from './assets/aayush_patel_pfp.jpg'
+import marcusAnastacioPhoto from './assets/marcus_anastacio_pfp.jpg'
 
 export const normalizeMemberName = (name) => String(name || '').trim().toLowerCase()
 
@@ -641,6 +642,16 @@ export const currentUndergraduateStudents = [
     'University of Toronto Mississauga',
     {
       image: kaidenRaiPhoto,
+    }
+  ),
+  basicProfile(
+    'Marcus Anastacio',
+    'marcus_anastacio',
+    'Undergraduate Student',
+    'University of Toronto Mississauga',
+    {
+      image: marcusAnastacioPhoto,
+      bio: 'Marcus is an undergraduate student at the University of Toronto Mississauga (UTM). His work focuses on building community in CS1 and CS2, both through UTM\'s Living and Learning Community (LLC) and through novel approaches to the scholarship of teaching and learning (SoTL) in computing education. He is interested in how peer programming and group interactions can support learning, improve retention, and reduce the imposter phenomenon.',
     }
   ),
 ]
