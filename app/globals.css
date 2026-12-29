@@ -599,7 +599,17 @@ h3 {
   }
 }
 
-/* Anchor targets need to clear the sticky header when scrolled to. */
+/* Anchor targets need to clear the sticky header when scrolled to, plus the
+   section chip row on the pages that pin one below `lg`. */
 @utility scroll-anchor {
-  scroll-margin-top: calc(var(--spacing-header) + --spacing(6));
+  scroll-margin-top: calc(var(--spacing-header) + var(--section-nav-offset, 0px) + --spacing(6));
+}
+
+/* Goes on the wrapper around a SectionNav and the sections it links to. */
+@utility with-section-nav {
+  --section-nav-offset: var(--spacing-section-nav);
+
+  @media (width >= 64rem) {
+    --section-nav-offset: 0px;
+  }
 }

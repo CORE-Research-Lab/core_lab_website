@@ -13,6 +13,19 @@ const chipRowClass =
 const chipGridClass =
   'grid h-24 grid-cols-[auto_auto_auto] content-center gap-x-1.5 gap-y-2 px-5 text-center sm:flex sm:h-section-nav sm:items-center sm:gap-2 sm:px-8'
 
+// Pixels a section may sit short of its landing spot and still count as there,
+// for fractional scroll positions.
+const landingTolerance = 4
+
+// Chips jump straight to their section. These pages are many screens long on a
+// phone, and a tap during a long smooth scroll only stops the scroll, so the
+// next chip would seem dead. The link itself still does the navigating.
+const jumpWithoutAnimation = () => {
+  const root = document.documentElement
+  root.style.scrollBehavior = 'auto'
+  setTimeout(() => { root.style.scrollBehavior = '' }, 100)
+}
+
 /**
  * In-page navigation for the long Team and Publications pages.
  *
@@ -42,17 +55,30 @@ const SectionNav = ({ sections, showAllChips = false }) => {
 
     if (targets.length === 0) return
 
-    // The last heading that has passed a line a quarter down the viewport wins.
-    // Reads are coalesced into one animation frame per scroll burst, and only
-    // run while scrolling, so this costs nothing at rest.
+    // The last section to reach the spot where its own link would land it wins.
+    // That spot is the target's `scroll-margin-top`, so it always agrees with a
+    // tap whatever the screen height; a fixed fraction of the viewport does not.
+    // Sections too near the end of the page to get there count once the page is
+    // scrolled to the bottom, where the one last linked to has priority. Reads
+    // are coalesced into one animation frame per scroll burst, and only run
+    // while scrolling, resizing, or following a link.
     let frame = 0
     const update = () => {
       frame = 0
 
-      const line = window.innerHeight * 0.25
-      const passed = targets.filter((target) => target.getBoundingClientRect().top <= line)
+      const distances = targets.map((target) =>
+        target.getBoundingClientRect().top - (parseFloat(getComputedStyle(target).scrollMarginTop) || 0)
+      )
+      const reached = targets.filter((_, index) => distances[index] <= landingTolerance)
+      const scrollRoom = document.documentElement.scrollHeight - window.innerHeight - window.scrollY
+      const stranded = scrollRoom > landingTolerance
+        ? []
+        : targets.filter((_, index) =>
+            distances[index] > landingTolerance && distances[index] < window.innerHeight / 2
+          )
+      const linked = stranded.find((target) => `#${target.id}` === window.location.hash)
 
-      setActiveId((passed.at(-1) || targets[0]).id)
+      setActiveId((linked || stranded.at(-1) || reached.at(-1) || targets[0]).id)
     }
 
     const scheduleUpdate = () => {
@@ -61,10 +87,15 @@ const SectionNav = ({ sections, showAllChips = false }) => {
 
     scheduleUpdate()
     window.addEventListener('scroll', scheduleUpdate, { passive: true })
+    window.addEventListener('resize', scheduleUpdate)
+    // A link between two stranded sections changes the hash without scrolling.
+    window.addEventListener('hashchange', scheduleUpdate)
 
     return () => {
       cancelAnimationFrame(frame)
       window.removeEventListener('scroll', scheduleUpdate)
+      window.removeEventListener('resize', scheduleUpdate)
+      window.removeEventListener('hashchange', scheduleUpdate)
     }
   }, [ids])
 
@@ -93,7 +124,8 @@ const SectionNav = ({ sections, showAllChips = false }) => {
 
   const chipClass = (id) =>
     [
-      'block whitespace-nowrap rounded-full border py-1.5 font-medium',
+      // The pseudo-element extends the tap area into the gaps between chips.
+      'relative block whitespace-nowrap rounded-full border py-1.5 font-medium before:absolute before:-inset-x-[3px] before:-inset-y-1',
       showAllChips ? 'px-2 text-xs/5 min-[360px]:text-sm sm:px-3' : 'px-3 text-sm',
       activeId === id
         ? 'border-brand bg-brand text-white'
@@ -124,6 +156,7 @@ const SectionNav = ({ sections, showAllChips = false }) => {
             <li key={section.id}>
               <a
                 href={`#${section.id}`}
+                onClick={jumpWithoutAnimation}
                 aria-current={activeId === section.id ? 'true' : undefined}
                 className={chipClass(section.id)}
               >

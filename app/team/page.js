@@ -98,7 +98,7 @@ export default function TeamPage() {
         description='Directors, graduate and undergraduate students, frequent collaborators and alumni.'
       />
       <StringLights className='mb-8' />
-      <div className='page-shell grid items-start gap-x-12 pb-16 lg:grid-cols-[14rem_minmax(0,1fr)]'>
+      <div className='page-shell with-section-nav grid items-start gap-x-12 pb-16 lg:grid-cols-[14rem_minmax(0,1fr)]'>
         <SectionNav sections={navSections} />
         <div className='min-w-0 space-y-12 pt-8 lg:pt-0'>
           {memberGroups.map((group) => (
