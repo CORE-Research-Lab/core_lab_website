@@ -15,6 +15,7 @@ import {
   PREPRINT_VENUE,
   UNLISTED_VENUE,
 } from '@/lib/publications.mjs'
+import { getPublicationTopics, summarisePublicationTopics } from '@/lib/topics.mjs'
 import { SectionHeading } from '@/Components/UI/SectionHeading'
 import SearchBar from './SearchBar'
 import PublicationFilters from './PublicationFilters'
@@ -59,6 +60,15 @@ const fieldOptions = summarisePublicationFields(allPublications).map(bucket => (
 
 const fieldOf = new Map(allPublications.map(publication => [publication, getPublicationField(publication)]))
 
+// Unlike venues and fields, a paper can sit under several topics or none.
+const topicOptions = summarisePublicationTopics(allPublications).map(bucket => ({
+  value: bucket.name,
+  label: bucket.name,
+  count: bucket.count,
+}))
+
+const topicsOf = new Map(allPublications.map(publication => [publication, getPublicationTopics(publication)]))
+
 const yearOptions = [...new Set(allPublications.map(publication => publication.year))].sort((a, b) => b - a)
 
 // Only values the lists actually offer are honoured, so a stale or hand-edited
@@ -66,12 +76,14 @@ const yearOptions = [...new Set(allPublications.map(publication => publication.y
 const readFilters = params => {
   const venue = params.get('venue') || ''
   const field = params.get('field') || ''
+  const topic = params.get('topic') || ''
   const from = params.get('from') || ''
   const to = params.get('to') || ''
 
   return {
     venue: venueOptions.some(option => option.value === venue) ? venue : '',
     field: fieldOptions.some(option => option.value === field) ? field : '',
+    topic: topicOptions.some(option => option.value === topic) ? topic : '',
     from: yearOptions.includes(from) ? from : '',
     to: yearOptions.includes(to) ? to : '',
   }
@@ -99,7 +111,7 @@ const Papers = () => {
   )
 
   const clearFilters = useCallback(
-    () => setFilters({ venue: '', field: '', from: '', to: '' }),
+    () => setFilters({ venue: '', field: '', topic: '', from: '', to: '' }),
     [setFilters]
   )
   const legendRef = useRef(null)
@@ -120,7 +132,7 @@ const Papers = () => {
     return () => observer.disconnect()
   }, [])
 
-  const { venue, field, from, to } = filters
+  const { venue, field, topic, from, to } = filters
 
   const groupedFiltered = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase()
@@ -133,17 +145,19 @@ const Papers = () => {
     const filtered = allPublications.filter(pub => {
       if (venue && venueOf.get(pub) !== venue) return false
       if (field && fieldOf.get(pub) !== field) return false
+      if (topic && !topicsOf.get(pub).includes(topic)) return false
       const year = Number(pub.year)
       if (year < lowest || year > highest) return false
       return !normalizedQuery || searchIndex.get(pub).includes(normalizedQuery)
     })
 
     return groupPublicationsByYear(filtered)
-  }, [query, venue, field, from, to])
+  }, [query, venue, field, topic, from, to])
 
   const filterSummary = [
     venue && (venueLabels[venue] || venue),
     field,
+    topic,
     from && to ? (from === to ? from : `${Math.min(from, to)}–${Math.max(from, to)}`) : from ? `${from} onward` : to ? `up to ${to}` : '',
   ].filter(Boolean).join(', ')
 
@@ -194,9 +208,11 @@ const Papers = () => {
         <PublicationFilters
           venues={venueOptions}
           fields={fieldOptions}
+          topics={topicOptions}
           years={yearOptions}
           venue={venue}
           field={field}
+          topic={topic}
           from={from}
           to={to}
           onChange={setFilters}

@@ -13,16 +13,16 @@ const Field = ({ id, label, children, className = '' }) => (
 )
 
 /**
- * Venue, field, and year-range filters for the papers list. The values live
+ * Venue, field, topic, and year-range filters for the papers list. The values live
  * in the URL (see Papers), so a filtered list can be linked to — the homepage
- * treemap tiles do exactly that. Picking the same year for both ends filters
+ * charts do exactly that. Picking the same year for both ends filters
  * to one year.
  */
-const PublicationFilters = ({ venues, fields, years, venue, field, from, to, onChange, onClear }) => {
-  const isFiltered = Boolean(venue || field || from || to)
+const PublicationFilters = ({ venues, fields, topics, years, venue, field, topic, from, to, onChange, onClear }) => {
+  const isFiltered = Boolean(venue || field || topic || from || to)
 
   return (
-    <div className='mt-4 grid grid-cols-2 gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_7rem_7rem_auto] lg:items-end'>
+    <div className='mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3 lg:items-end'>
       <Field id='publication-venue' label='Venue'>
         <select
           id='publication-venue'
@@ -48,6 +48,22 @@ const PublicationFilters = ({ venues, fields, years, venue, field, from, to, onC
         >
           <option value=''>All fields</option>
           {fields.map(option => (
+            <option key={option.value} value={option.value}>
+              {option.label} ({option.count})
+            </option>
+          ))}
+        </select>
+      </Field>
+
+      <Field id='publication-topic' label='Topic' className='col-span-2 lg:col-span-1'>
+        <select
+          id='publication-topic'
+          value={topic}
+          onChange={event => onChange({ topic: event.target.value })}
+          className={selectClasses}
+        >
+          <option value=''>All topics</option>
+          {topics.map(option => (
             <option key={option.value} value={option.value}>
               {option.label} ({option.count})
             </option>
@@ -83,18 +99,15 @@ const PublicationFilters = ({ venues, fields, years, venue, field, from, to, onC
         </select>
       </Field>
 
-      {isFiltered ? (
+      {isFiltered && (
         <button
           type='button'
           onClick={onClear}
-          className='col-span-2 inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm transition-colors hover:border-slate-400 hover:bg-slate-50 lg:col-span-1'
+          className='col-span-2 inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm transition-colors hover:border-slate-400 hover:bg-slate-50 lg:col-span-1 lg:justify-self-start'
         >
           <HiOutlineX className='size-4' aria-hidden='true' />
           Clear filters
         </button>
-      ) : (
-        // Holds the column so the selects do not jump when the button appears.
-        <span className='hidden lg:block lg:w-[7.5rem]' aria-hidden='true' />
       )}
     </div>
   )

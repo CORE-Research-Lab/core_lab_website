@@ -3,18 +3,18 @@
 import { useState } from 'react'
 
 /**
- * The publications treemap with a switch between its views (by venue, by
- * field). Each view arrives already rendered on the server; this only holds
- * which one is showing, and swaps the caption with it.
+ * The publications charts with a switch between them (treemaps by venue and
+ * by field, and the topic map). Each view arrives already rendered on the server; this only holds
+ * which one is showing, and swaps the heading and caption with it.
  */
-const TreemapViews = ({ title, views }) => {
+const TreemapViews = ({ views }) => {
   const [activeKey, setActiveKey] = useState(views[0].key)
   const active = views.find(view => view.key === activeKey) || views[0]
 
   return (
     <>
       <div className='flex flex-wrap items-center justify-between gap-x-4 gap-y-2'>
-        <h2 className='text-base font-semibold text-brand-dark'>{title}</h2>
+        <h2 className='text-base font-semibold text-brand-dark'>{active.title}</h2>
         <div
           role='group'
           aria-label='Group publications by'

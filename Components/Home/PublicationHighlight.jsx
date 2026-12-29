@@ -1,6 +1,7 @@
 import { heroContent } from '@/data/home'
 import { publicationsByYear } from '@/data/publications'
 import PublicationTreemap from '@/Components/Home/PublicationTreemap'
+import TopicMap from '@/Components/Home/TopicMap'
 import TreemapViews from '@/Components/Home/TreemapViews'
 import {
   flattenPublications,
@@ -11,6 +12,8 @@ import {
   PREPRINT_VENUE,
   UNLISTED_VENUE,
 } from '@/lib/publications.mjs'
+import { layoutTopicMap } from '@/lib/topicLayout.mjs'
+import { linkTopics, summarisePublicationTopics, topicThemes } from '@/lib/topics.mjs'
 
 // One list behind both the headline number and the treemap, so the tiles always
 // add back up to the number printed beside them.
@@ -59,19 +62,51 @@ const fields = summarisePublicationFields(publications).map(bucket => ({
   tail: bucket.name === OTHER_FIELD,
 }))
 
-const treemapViews = [
+const minSharedPapers = 3
+const topicBuckets = summarisePublicationTopics(publications)
+const topicLinks = linkTopics(topicBuckets, minSharedPapers)
+const topicPaperCount = new Set(topicBuckets.flatMap(bucket => bucket.publications)).size
+
+// The map scales with its width, so each breakpoint gets a board of about its
+// own size; one drawing for all would shrink the labels past reading on a phone.
+const topicLayouts = [
+  { key: 'narrow', width: 340, height: 620, radiusBase: 9, radiusScale: 3.8, fontSize: 12.5, gap: 6, className: 'max-w-md sm:hidden' },
+  { key: 'medium', width: 640, height: 470, radiusBase: 11, radiusScale: 5, fontSize: 13, gap: 14, className: 'hidden max-w-3xl sm:block lg:hidden' },
+  { key: 'wide', width: 1000, height: 420, radiusBase: 12, radiusScale: 5.4, fontSize: 13, gap: 22, className: 'hidden lg:block' },
+].map(layout => ({ ...layout, points: layoutTopicMap(topicBuckets, topicLinks, layout) }))
+
+const venueTitle = 'Where our research appears'
+
+const publicationViews = [
   {
     key: 'venue',
     label: 'Venue',
+    title: venueTitle,
     caption: `Tile area is each venue’s share of all ${venueTotal} publications, across ${venueCount} venues; bars show papers per year. Select a venue or a bar to see its papers.`,
     content: <PublicationTreemap items={venues} total={venueTotal} filterKey='venue' tailLabel='Other venues' />,
   },
   {
     key: 'field',
     label: 'Field',
+    title: venueTitle,
     caption: `Tile area is each field’s share of all ${venueTotal} publications; bars show papers per year. Select a field or a bar to see its papers.`,
     // Under 3% a field is too small to label well, so it joins Other.
     content: <PublicationTreemap items={fields} total={venueTotal} filterKey='field' tailLabel='Other' minShare={0.03} />,
+  },
+  {
+    key: 'topic',
+    label: 'Topic',
+    title: 'What we research',
+    caption: `Circle size is the number of papers on each topic, drawn from ${topicPaperCount} of our ${publicationCount} publications; a paper can have several topics. Select a topic to see its papers.`,
+    content: (
+      <TopicMap
+        topics={topicBuckets.map(({ name, theme, count }) => ({ name, theme, count }))}
+        themes={topicThemes}
+        links={topicLinks}
+        layouts={topicLayouts}
+        minShared={minSharedPapers}
+      />
+    ),
   },
 ]
 
@@ -93,7 +128,7 @@ const PublicationHighlight = () => (
       </div>
 
       <div className='mt-6 border-t border-brand-line pt-5'>
-        <TreemapViews title='Where our research appears' views={treemapViews} />
+        <TreemapViews views={publicationViews} />
       </div>
     </div>
   </section>
