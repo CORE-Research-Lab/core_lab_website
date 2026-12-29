@@ -1,12 +1,25 @@
+import { Suspense } from 'react';
 import OtherTools from '@/Components/Projects/OtherTools';
 import { HiArrowRight } from 'react-icons/hi';
 import ProjectList from '@/Components/Projects/ProjectList';
+import ProjectThemes from '@/Components/Projects/ProjectThemes';
+import ProjectViews, { ProjectViewSwitch } from '@/Components/Projects/ProjectViews';
 import PageHeader from '@/Components/UI/PageHeader';
 import { projectsSection } from '@/data/projects';
 
 export const metadata = {
   title: projectsSection.title,
   description: projectsSection.description,
+};
+
+const views = {
+  theme: <ProjectThemes />,
+  all: (
+    <>
+      <ProjectList />
+      <OtherTools />
+    </>
+  ),
 };
 
 export default function ProjectsPage() {
@@ -34,8 +47,11 @@ export default function ProjectsPage() {
         </div>
       </PageHeader>
       <div className='page-shell pb-16'>
-        <ProjectList />
-        <OtherTools />
+        {/* The view comes from the URL, which needs a Suspense boundary for
+            the page to stay statically rendered. */}
+        <Suspense fallback={<ProjectViewSwitch views={views} />}>
+          <ProjectViews views={views} />
+        </Suspense>
       </div>
     </>
   );

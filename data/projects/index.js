@@ -39,6 +39,44 @@ export const projectStatusLabels = {
 }
 
 /**
+ * The sections of the projects page's theme view, in page order. Every project
+ * and every smaller tool names one of these keys as its `theme`; an unknown
+ * key fails the build.
+ */
+const themeEntries = [
+  {
+    key: 'tutoring',
+    title: 'Tutoring and Practice',
+    description: 'Tools that coach students and adapt practice to what each one needs.',
+  },
+  {
+    key: 'feedback',
+    title: 'Feedback and Grading',
+    description: 'Faster, more specific feedback on queries, diagrams, and writing.',
+  },
+  {
+    key: 'explaining',
+    title: 'Explaining and Visualizing',
+    description: 'Helping students see how code runs and put their understanding into words.',
+  },
+  {
+    key: 'conversations',
+    title: 'Practice Conversations',
+    description: 'Simulated patients and clients for rehearsing professional interviews.',
+  },
+  {
+    key: 'safety',
+    title: 'AI Safety and Security',
+    description: 'Building secure software, and keeping people in control of AI.',
+  },
+  {
+    key: 'research',
+    title: 'Tools for Researchers',
+    description: 'Support for reading, writing, analysis, and running experiments.',
+  },
+]
+
+/**
  * A project names its people by team slug rather than by name, so a project
  * card links straight to the member page and can never drift from it. Papers
  * come from `Papers/Projects/<slug>_papers.json`, which the publication sync
@@ -54,6 +92,7 @@ const projectEntries = [
     slug: 'numi',
     name: 'NUMI',
     status: 'active',
+    theme: 'tutoring',
     tagline: 'Mastery learning for middle-school math, with an AI tutor that coaches through mistakes instead of giving answers.',
     summary:
       'A lab-built K–12 math practice platform studied with nearly 7,000 students in 20 schools: mastery requirements boosted practice, and the AI tutor improved recovery after errors.',
@@ -84,6 +123,7 @@ const projectEntries = [
     slug: 'quickta',
     name: 'QuickTA',
     status: 'active',
+    theme: 'tutoring',
     tagline: 'An LLM teaching assistant that hints, checks understanding, and never hands over the answer, at any hour and at scale.',
     summary:
       'Course-aware chat tutoring with pedagogical guardrails and guided reflection, used by more than 15,000 post-secondary students across six disciplines and studied in randomized field experiments.',
@@ -123,6 +163,7 @@ const projectEntries = [
     slug: 'voiceex',
     name: 'VoiceEx',
     status: 'active',
+    theme: 'explaining',
     tagline:
       'Exploring how voice-based reflection can make self-explanation more natural, expressive, and effective for learners.',
     summary:
@@ -160,6 +201,7 @@ const projectEntries = [
     slug: 'code-to-concept',
     name: 'Code to Concept',
     status: 'active',
+    theme: 'explaining',
     tagline: 'See code, memory, and a metaphor move together: interactive multi-view visualizations for CS1 and CS2.',
     summary:
       'Synchronized code, memory, and analogy views for novice programmers, tested in a randomized trial with 829 CS1 students and extended to CS2 data structures.',
@@ -195,6 +237,7 @@ const projectEntries = [
     slug: 'arc',
     name: 'ARC',
     status: 'active',
+    theme: 'research',
     tagline: 'Designing for strategic exploration and responsible AI in systematic literature reviews.',
     summary:
       'An integrated environment for systematic literature reviews, built around transparent iterative search and verifiable AI-assisted screening.',
@@ -223,6 +266,7 @@ const projectEntries = [
     slug: 'margin',
     name: 'Margin',
     status: 'active',
+    theme: 'feedback',
     tagline: 'Criterion-based feedback on technical writing in hours, not weeks, from language models that run on campus hardware.',
     summary:
       'A retrieval-augmented feedback pipeline for computing writing assignments. Students rated its feedback above TA feedback, and a cohort was processed in 1.8 hours instead of about 40.',
@@ -241,6 +285,7 @@ const projectEntries = [
     slug: 'mosaic',
     name: 'MOSAIC',
     status: 'active',
+    theme: 'tutoring',
     tagline: 'Turning one static worksheet into a personalized learning path, shaped by each student’s knowledge, motivation, and skills.',
     summary:
       'LLM-personalized learning materials built on the FACET framework. In CS1 they lifted completion above 99% and raised correctness 18% for the students most at risk.',
@@ -267,6 +312,7 @@ const projectEntries = [
     slug: 'sqam',
     name: 'SQAM',
     status: 'active',
+    theme: 'feedback',
     tagline: 'An SQL automarker that grades queries by what they return, with partial credit, plus scaffolded schema and data tasks.',
     summary:
       'SQAM grades SQL by result set with partial credit, and weekly schema and data tasks with instant feedback (9,071 submissions from 669 students) build full data skills.',
@@ -298,6 +344,7 @@ const projectEntries = [
     slug: 'medbot',
     name: 'MedBot',
     status: 'active',
+    theme: 'conversations',
     tagline: 'Practise history taking and hard conversations with an AI simulated patient, and get rubric-based feedback immediately.',
     summary:
       'A voice-enabled simulated patient for medical learners, co-developed with clinicians, that scores each encounter against instructor rubrics and gives feedback.',
@@ -321,6 +368,7 @@ const projectEntries = [
     name: 'DUET',
     acronym: '[D]iagrammatic [U]ML & [E]R [T]utor',
     status: 'in-development',
+    theme: 'feedback',
     tagline: 'Diagrammatic UML & ER Tutor: upload a diagram, hand-drawn or digital, and get reflective feedback while there is still time to revise it.',
     summary:
       'Formative LLM feedback on UML class and ER diagrams, deployed in an introductory programming course where 135 students uploaded 530 diagrams and half revised at least once.',
@@ -340,6 +388,7 @@ const projectEntries = [
     slug: 'codewalkthrough',
     name: 'CodeWalkthrough',
     status: 'in-development',
+    theme: 'explaining',
     tagline: 'Students explain their own code, by text or voice, until they show they understand what the assignment was meant to teach.',
     summary:
       'A conversational code walkthrough for large courses: students explain their submitted code and answer follow-up questions until they meet the instructor’s learning objectives.',
@@ -354,6 +403,7 @@ const projectEntries = [
     slug: 'request',
     name: 'ReQuest',
     status: 'in-development',
+    theme: 'conversations',
     tagline: 'Practise requirements interviews with a simulated stakeholder and get feedback on the questions you ask.',
     summary:
       'An AI-supported trainer for requirements elicitation. Learners interview a simulated client, then receive feedback on question quality, coverage, and follow-up.',
@@ -378,6 +428,7 @@ const projectEntries = [
     slug: 'amber',
     name: 'AMBER',
     status: 'in-development',
+    theme: 'feedback',
     tagline: 'Adaptive Model-Blended Editing and Reflection: revise with feedback blended from several AI models, then reflect on what changed.',
     summary:
       'AMBER blends feedback from multiple AI models, adapts it to each writer, and pairs every round of editing with guided reflection.',
@@ -391,6 +442,7 @@ const projectEntries = [
     slug: 'cul-sec',
     name: 'Cul-Sec',
     status: 'in-development',
+    theme: 'safety',
     tagline: 'Culture of Security-by-Design: seamlessly integrating security into software development.',
     summary:
       'Building security into software from the first design decision, starting with SbDMLOps: security-by-design for trustworthy machine learning pipelines.',
@@ -408,6 +460,7 @@ const projectEntries = [
     slug: 'assured-oversight',
     name: 'Assured Oversight',
     status: 'in-development',
+    theme: 'safety',
     tagline: 'Keeping people and the software they rely on safe when AI does more of the work, and showing that the safeguards hold.',
     summary:
       'An AI safety project spanning people, everyday software, and safety-critical systems: how human oversight of AI fails, which designs strengthen it, and what evidence shows that it works.',
@@ -423,6 +476,7 @@ const projectEntries = [
     slug: 'vis-pipeline',
     name: 'Vis Pipeline',
     status: 'in-development',
+    theme: 'explaining',
     tagline: 'Generate many versions of a visualization, check each one against what the code actually does, and learn which version helps which learner.',
     summary:
       'Coding agents generate families of visualizations for programs, databases, and computer systems; each is verified against execution traces, and an adaptive policy chooses a design for each learner.',
@@ -437,6 +491,7 @@ const projectEntries = [
     slug: 'codeevolver',
     name: 'CodeEvolver',
     status: 'in-development',
+    theme: 'safety',
     tagline: 'Small, local models that find security flaws in code, cite the weakness they break, and suggest the fix.',
     summary:
       'A three-stage vulnerability review pipeline: a fine-tuned code classifier detects the flaw, retrieval grounds it in MITRE CWE guidance, and a small language model writes a report with line numbers and fixes.',
@@ -460,7 +515,8 @@ export const otherToolsSection = {
 
 /**
  * Smaller systems that have a paper but no project page of their own. Each
- * links straight to its paper; `venue` is the label shown beside it.
+ * links straight to its paper; `venue` is the label shown beside it. The
+ * groups here are for the full list; the theme view places each by `theme`.
  */
 export const otherTools = [
   {
@@ -468,60 +524,70 @@ export const otherTools = [
     items: [
       {
         name: 'OnTrack',
+        theme: 'tutoring',
         description: 'Reminder emails whose wording and timing are chosen by multi-armed bandits, tested in large courses.',
         venue: 'SIGITE 2022',
         href: 'https://doi.org/10.1145/3537674.3554740',
       },
       {
         name: 'Pedagogical Prompting',
+        theme: 'tutoring',
         description: 'Teaches students to prompt LLMs in ways that support learning, tested in an RCT in CS1.',
         venue: 'arXiv 2026',
         href: 'https://doi.org/10.48550/arxiv.2602.16033',
       },
       {
         name: 'CodeAid',
+        theme: 'tutoring',
         description: 'A classroom LLM programming assistant that scaffolds rather than solves.',
         venue: 'CHI 2024',
         href: 'https://doi.org/10.1145/3613904.3642773',
       },
       {
         name: 'Codetierlist',
+        theme: 'tutoring',
         description: 'A competitive, tier-list gamification platform for programming courses.',
         venue: 'ACE 2025',
         href: 'https://doi.org/10.1145/3716640.3716646',
       },
       {
         name: 'ShapeCreator Mobile',
+        theme: 'tutoring',
         description: 'At-home coding practice designed for low-resource settings.',
         venue: 'ITiCSE 2025',
         href: 'https://doi.org/10.1145/3724389.3731253',
       },
       {
         name: 'SSDVis',
+        theme: 'explaining',
         description: 'Interactive visualization of operating-systems and SSD concepts.',
         venue: 'ITiCSE 2026',
         href: 'https://doi.org/10.1145/3803400.3809309',
       },
       {
         name: 'AI-Generated Traces',
+        theme: 'explaining',
         description: 'LLM-generated execution traces for novice programmers, studied across institutions.',
         venue: 'ITiCSE 2026',
         href: 'https://doi.org/10.1145/3803400.3809346',
       },
       {
         name: 'On-Demand Hints',
+        theme: 'feedback',
         description: 'Hints and progress feedback on programming exercises, compared in large courses.',
         venue: 'ITiCSE 2025',
         href: 'https://doi.org/10.1145/3724389.3730787',
       },
       {
         name: 'Humanized Programming Feedback',
+        theme: 'feedback',
         description: 'Generative models fine-tuned on student-written feedback to sound more like a person.',
         venue: 'arXiv 2025',
         href: 'https://doi.org/10.48550/arxiv.2509.10647',
       },
       {
         name: 'Adaptive Experiments Platform',
+        theme: 'research',
         description: 'Infrastructure for running adaptive experiments inside course platforms.',
         venue: 'LAK 2025',
         href: 'https://doi.org/10.1145/3706468.3706471',
@@ -533,36 +599,42 @@ export const otherTools = [
     items: [
       {
         name: 'Reflexis',
+        theme: 'research',
         description: 'Collaborative qualitative analysis that supports researcher reflexivity.',
         venue: 'CHI 2026',
         href: 'https://doi.org/10.1145/3772318.3791275',
       },
       {
         name: 'ScholarMate',
+        theme: 'research',
         description: 'A mixed-initiative sensemaking tool for research literature.',
         venue: 'CHIWORK 2025',
         href: 'https://doi.org/10.1145/3707640.3731913',
       },
       {
         name: 'TreeReader',
+        theme: 'research',
         description: 'An LLM-powered hierarchical reader for research papers.',
         venue: 'VL/HCC 2025',
         href: 'https://doi.org/10.1109/vl-hcc65237.2025.00039',
       },
       {
         name: 'TreeWriter',
+        theme: 'research',
         description: 'Hierarchical AI planning and drafting for long documents.',
         venue: 'arXiv 2026',
         href: 'https://doi.org/10.48550/arxiv.2601.12740',
       },
       {
         name: 'ABScribe',
+        theme: 'research',
         description: 'Human–AI co-writing that lets writers explore many variations at once.',
         venue: 'CHI 2024',
         href: 'https://doi.org/10.1145/3613904.3641899',
       },
       {
         name: 'CopilotLens',
+        theme: 'safety',
         description: 'A transparency layer that explains what AI coding agents did and why.',
         venue: 'arXiv 2025',
         href: 'https://doi.org/10.48550/arxiv.2506.20062',
@@ -658,6 +730,20 @@ export const projects = projectEntries.map(project => ({
 export const projectsBySlug = Object.fromEntries(
   projects.map(project => [project.slug, project])
 )
+
+/** Each theme with its projects and smaller tools, in listed order. */
+export const projectThemes = themeEntries.map(theme => ({
+  ...theme,
+  projects: projects.filter(project => project.theme === theme.key),
+  tools: otherTools.flatMap(group => group.items).filter(tool => tool.theme === theme.key),
+}))
+
+// Fail at build time rather than quietly dropping something from the page.
+for (const { name, theme } of [...projects, ...otherTools.flatMap(group => group.items)]) {
+  if (!themeEntries.some(({ key }) => key === theme)) {
+    throw new Error(`"${name}" has an unknown theme: "${theme}". Use a key from themeEntries.`)
+  }
+}
 
 /** The projects a team member is listed on, in project order; empty if none. */
 export const getMemberProjects = (memberSlug) =>

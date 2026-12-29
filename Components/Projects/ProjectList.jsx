@@ -1,9 +1,6 @@
 import { projects, projectStatusLabels as statusLabels } from '@/data/projects'
-import { flattenPublications } from '@/lib/publications.mjs'
+import { countPapers, countPeople } from './projectCounts'
 import ProjectTable from './ProjectTable'
-
-const countPapers = (project) => flattenPublications(project.publications || {}).length
-const countPeople = (project) => Object.values(project.people).flat().length
 
 /**
  * Every project as one row of a table, most papers first (then most people):
