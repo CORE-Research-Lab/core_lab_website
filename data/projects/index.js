@@ -15,7 +15,7 @@ import sqamPublications from '@/Papers/Projects/sqam_papers.json'
 import medbotPublications from '@/Papers/Projects/medbot_papers.json'
 import requestPublications from '@/Papers/Projects/request_papers.json'
 import duetPublications from '@/Papers/Projects/duet_papers.json'
-import { isCollaborator, membersBySlug } from '@/data/members'
+import { isAlumni, isCollaborator, membersBySlug } from '@/data/members'
 import { postersBySlug } from '@/data/publications'
 
 export const projectsSection = {
@@ -234,7 +234,7 @@ const projectEntries = [
     links: [
       { label: 'Paper (AIED 2026)', href: 'https://doi.org/10.1007/978-3-032-29760-0_57' },
     ],
-    people: ['suqing_liu', 'harry_ye', 'bogdan_simion', 'michael_liut', 'christopher_eaton'],
+    people: ['suqing_liu', 'harry_ye', 'bogdan_simion', 'michael_liut', 'rhett_amin', 'christopher_eaton'],
     publications: marginPublications,
   },
   {
@@ -589,11 +589,15 @@ const resolvePerson = (slug, projectName, leads = []) => {
     position: person.position,
     institution: person.institution,
     isCollaborator: isCollaborator(person),
+    isAlumni: isAlumni(person),
     isLead: leads.includes(slug),
   }
 }
 
-/** CORE Lab members first, then external collaborators, each with its leads first and otherwise in listed order. */
+/**
+ * Current CORE Lab members, external collaborators, then past contributors
+ * (lab alumni), each with its leads first and otherwise in listed order.
+ */
 const resolvePeople = (project) => {
   const unknownLead = (project.leads || []).find(slug => !project.people.includes(slug))
   if (unknownLead) {
@@ -607,8 +611,9 @@ const resolvePeople = (project) => {
     .sort((a, b) => Number(b.isLead) - Number(a.isLead))
 
   return {
-    core: people.filter(person => !person.isCollaborator),
+    core: people.filter(person => !person.isCollaborator && !person.isAlumni),
     collaborators: people.filter(person => person.isCollaborator),
+    past: people.filter(person => person.isAlumni),
   }
 }
 
@@ -657,5 +662,5 @@ export const projectsBySlug = Object.fromEntries(
 /** The projects a team member is listed on, in project order; empty if none. */
 export const getMemberProjects = (memberSlug) =>
   projects.filter(({ people }) =>
-    [...people.core, ...people.collaborators].some(person => person.slug === memberSlug)
+    Object.values(people).flat().some(person => person.slug === memberSlug)
   )

@@ -29,7 +29,7 @@ npm run dev
 Projects have their own page at `/projects`, listed top to bottom in the order they appear in the data, each linking to `/projects/<slug>`. Adding one takes two files.
 
 1. Add an entry to `projectEntries` in `data/projects/index.js`. Alongside the copy and the image, it carries:
-   - `people` – team **slugs**, not names. Each slug is looked up in `data/members/index.js`, so a project page links straight to the member page and can never disagree with it. An unknown slug fails the build rather than dropping someone silently. The page splits them itself: everyone outside the *Frequent Collaborators* group is listed under CORE Lab, and collaborators are listed with their institution.
+   - `people` – team **slugs**, not names. Each slug is looked up in `data/members/index.js`, so a project page links straight to the member page and can never disagree with it. An unknown slug fails the build rather than dropping someone silently. The page splits them itself from the team groups: current members are listed under CORE Lab, *Frequent Collaborators* under Collaborators with their institution, and *Alumni* under Past Contributors. Moving someone to an alumni group updates every project they are on.
    - `publications` – imported from `Papers/Projects/<slug>_papers.json`.
 2. Add a `projects.<slug>` block to `Papers/semantic-scholar.config.json` naming that output file and selecting the project's papers by DOI, Semantic Scholar paper ID, or exact title. The next sync writes the JSON.
 

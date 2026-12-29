@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { SubsectionHeading } from '@/Components/UI/SectionHeading'
 
 /**
- * `showInstitution` is what separates the two lists: lab members are all CORE,
+ * `showInstitution` sets collaborators apart: lab members and alumni are all CORE,
  * so naming an institution beside each of them is noise, while a collaborator
  * is placed by the institution they come from.
  */
@@ -59,6 +59,7 @@ const ProjectPeople = ({ people }) => (
       people={people.collaborators}
       showInstitution
     />
+    <PeopleGroup id='past-contributors' title='Past Contributors' people={people.past} />
   </div>
 )
 

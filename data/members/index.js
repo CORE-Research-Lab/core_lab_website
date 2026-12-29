@@ -91,6 +91,16 @@ export const isCollaborator = (person) =>
   person.groupId === COLLABORATOR_GROUP_ID ||
   person.parentGroupId === COLLABORATOR_GROUP_ID
 
+/**
+ * Everyone nested under this team group has left the lab. Project pages list
+ * them as past contributors, so moving someone to alumni updates every project.
+ */
+export const ALUMNI_GROUP_ID = 'pastmembers'
+
+export const isAlumni = (person) =>
+  person.groupId === ALUMNI_GROUP_ID ||
+  person.parentGroupId === ALUMNI_GROUP_ID
+
 // Leave bio empty until there is something specific to say about the member.
 // Generate the fallback from current profile fields so it cannot go stale.
 export const getMemberBio = (person) => {
@@ -1175,7 +1185,7 @@ export const memberGroups = [
     people: withMemberLinks(softwareDevelopers),
   },
   {
-    id: 'pastmembers',
+    id: ALUMNI_GROUP_ID,
     title: 'Alumni',
     groups: [
       {
