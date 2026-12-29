@@ -26,7 +26,7 @@ export const projectsSection = {
   // The page's preamble, shown under the title and above the project table.
   intro: [
     'This page highlights some of the systems and studies the CORE Lab is building! We build scalable, adaptive systems that use artificial intelligence to personalize learning and the student experience. Each one starts as a question about how people learn in computing, engineering, and other computationally driven fields, from asking good questions and writing clearly to explaining their own reasoning and mastering concepts. That question then becomes a tool deployed in real courses and studied at scale.',
-    'Our systems share one approach: ground every interaction in the learning sciences, adapt to the individual learner rather than the average one, and instrument everything so that teaching and research improve together. If one could help in a course you teach, or you want to study learning on a platform already in classrooms, we would love to hear from you!',
+    'Our systems share one approach: ground every interaction in the learning sciences, adapt to the individual learner rather than the average one, and instrument everything so that teaching and research improve together. Alongside them, we study how people can work with AI safely and stay accountable for the results. If one could help in a course you teach, or you want to study learning on a platform already in classrooms, we would love to hear from you!',
   ],
   contact: { label: 'Get in touch', href: 'mailto:corelab.utm@utoronto.ca' },
 }
@@ -403,6 +403,21 @@ const projectEntries = [
     people: ['michael_liut', 'nan_messe', 'barthelemy_matakon'],
     // Marked "Project lead" on their card and listed first in their group.
     leads: ['nan_messe'],
+  },
+  {
+    slug: 'assured-oversight',
+    name: 'Assured Oversight',
+    status: 'in-development',
+    tagline: 'Keeping people and the software they rely on safe when AI does more of the work, and showing that the safeguards hold.',
+    summary:
+      'An AI safety project spanning people, everyday software, and safety-critical systems: how human oversight of AI fails, which designs strengthen it, and what evidence shows that it works.',
+    description: [
+      'AI systems now give advice, write code, and act on people’s behalf. The usual safeguard is a person who checks the result. Yet people can over-trust a fluent answer or approve an action they do not fully understand, and an AI system that is mistaken or has been manipulated may also supply the explanation they rely on.',
+      'Assured Oversight studies this problem at three levels. For people, it asks how interfaces shape trust, attention, and judgment. For software systems of any kind, it examines whether developers and users catch unsafe AI behaviour, from honest mistakes to the effects of prompt-injection attacks. For safety-critical systems, where failure can cause serious harm, it asks what evidence is needed before human oversight can be relied on.',
+      'The project will combine human-computer interaction studies with methods from software engineering and safety assurance. Its goal is practical: interface designs that help people notice and stop unsafe behaviour, open study materials for testing them, and a clear way to show when human oversight is working and when it is not.',
+    ],
+    related: ['cul-sec'],
+    people: ['harry_ye', 'michael_liut', 'john_stamper', 'ruiwei_xiao'],
   },
   {
     slug: 'vis-pipeline',
