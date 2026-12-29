@@ -13,7 +13,7 @@ import { getCurrentHoliday, getNewYear, prefersReducedMotion } from '@/lib/holid
 // Every click restarts the log and drops another batch of ducks.
 const TYPE_SPEED_MS = 22
 const POPUP_LINGER_MS = 2500
-const DUCK_COUNT = 30
+const DUCK_COUNT = 50
 
 // The last line announces what falls, once the success line has been typed.
 const getTerminalLines = (season) =>
@@ -44,8 +44,8 @@ const makeDucks = (batchId) =>
     id: `${batchId}-${index}`,
     left: randomBetween(0, 96),
     size: randomBetween(28, 56),
-    delay: randomBetween(0, 1),
-    duration: randomBetween(3, 4.8),
+    delay: randomBetween(0, 1.5),
+    duration: randomBetween(3.7, 5.8),
     drift: randomBetween(-12, 12),
     spin: randomBetween(-200, 200),
     flip: Math.random() < 0.5,

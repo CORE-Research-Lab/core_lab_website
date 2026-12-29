@@ -7,7 +7,8 @@ import CelebrationCanvas from './CelebrationCanvas'
 
 const COUNT_FROM = 3
 const BALL_SIZE = 148
-const DUCK_COUNT = 34
+const DUCK_COUNT = 56
+// Has to outlast the slowest duck.
 const PARTY_MS = 5600
 
 const randomBetween = (min, max) => min + Math.random() * (max - min)
@@ -16,7 +17,7 @@ const makeDucks = () =>
   Array.from({ length: DUCK_COUNT }, (_, id) => ({
     id,
     size: randomBetween(30, 58),
-    duration: randomBetween(2.4, 3.6),
+    duration: randomBetween(3, 4.5),
     // Where the duck is carried to sideways, and how high it flies first.
     across: randomBetween(-62, 62),
     peak: randomBetween(-34, -4),
