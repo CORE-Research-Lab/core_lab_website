@@ -511,6 +511,30 @@ const projectEntries = [
       'CodeEvolver pipeline: a Java file with a SQL injection passes through detect, retrieve, and explain stages to produce a security report with a suggested fix.',
     people: ['aaditya_dhingra', 'akhil_choraria', 'michael_liut'],
   },
+  {
+    slug: 'security-tutor',
+    name: 'Security Tutor',
+    status: 'in-development',
+    theme: 'safety',
+    tagline: 'An AI tutor that teaches computing students to spot, explain, and fix the security risks in code they write with AI.',
+    summary:
+      'Adaptive security practice being built on QuickTA: students will see how attacks work, find and fix the flaws that allow them, and practise until they master each kind of vulnerability, starting with SQL injection.',
+    description: [
+      'Students increasingly write software with generative AI, and code that runs correctly can still be insecure. Recognizing the risk takes practice that many computing courses have little room for, and generic security training gives everyone the same advice, whatever they already understand.',
+      'Security Tutor builds on QuickTA, the lab’s AI teaching assistant, to make that practice part of learning to develop software. Students will work both sides of a vulnerability: seeing how an attack succeeds in a contained practice environment, then finding the flaw in the code and fixing it. They will also sketch simple models of a system, marking what needs protecting and where trust changes hands, and reason about how an attacker might get in. Exercises will build from recognizing a simple attack to reasoning about subtle, multi-step ones. Their difficulty and feedback will adapt to the reasoning each student shows, and ideas will return in new forms until they are mastered.',
+      'The first module will cover SQL injection, from login bypasses to attacks that leak or alter data, with other vulnerabilities to follow. The tutor is meant to build students’ own judgment, not to automate security analysis for them. The team plans to compare it with conventional teaching and with training that does not adapt to the learner.',
+    ],
+    // The platform it runs on, then the lab's other security projects.
+    related: ['quickta', 'cul-sec', 'codeevolver'],
+    people: [
+      'michael_liut',
+      'nan_messe',
+      'afek_amiri',
+      'barthelemy_matakon',
+      'marko_choi',
+      'andi_bergen',
+    ],
+  },
 ]
 
 export const otherToolsSection = {
